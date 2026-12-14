@@ -1,0 +1,95 @@
+/* claude.ai 대시보드가 제공하던 색·글꼴·간격 변수를 대신 정의합니다. */
+:root {
+  color-scheme: dark;
+  --font-anthropic-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-anthropic-serif: Georgia, "Times New Roman", "Nanum Myeongjo", "Noto Serif KR", serif;
+
+  --color-bg: #1f1e1d;
+  --color-panel: #262624;
+  --color-fg: #f0eee6;
+  --color-fg-muted: #a6a39a;
+  --color-border-line: #3d3d3a;
+  --color-ok: #5fa86a;
+  --color-bad: #d4654f;
+  --color-warn: #d9a441;
+
+  --cds-text-secondary: #a6a39a;
+  --cds-border: #3d3d3a;
+  --cds-surface-popover: #30302e;
+  --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .45);
+  --cds-chart-grid: #34332f;
+  --cds-chart-axis: #8a877e;
+  --cds-chart-muted: #6b6963;
+  --cds-chart-reference: #b0aea5;
+
+  --cds-radius: 10px;
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 12px;
+  --cds-gap-lg: 20px;
+  --cds-gap-xl: 32px;
+  --cds-pad-sm: 6px;
+  --cds-pad-md: 10px;
+  --cds-pad-lg: 16px;
+  --cds-font-size-caption: 12px;
+  --cds-font-size-body: 14px;
+  --cds-font-size-heading: 18px;
+  --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-bg: #faf9f5;
+    --color-panel: #ffffff;
+    --color-fg: #1f1e1d;
+    --color-fg-muted: #6b6963;
+    --color-border-line: #e3e0d6;
+    --color-ok: #3e8a4a;
+    --color-bad: #c0452f;
+    --color-warn: #b7801c;
+    --cds-text-secondary: #6b6963;
+    --cds-border: #e3e0d6;
+    --cds-surface-popover: #ffffff;
+    --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .12);
+    --cds-chart-grid: #ece9df;
+    --cds-chart-axis: #8a877e;
+    --cds-chart-muted: #c2bfb5;
+    --cds-chart-reference: #6b6963;
+  }
+}
+
+html { background: var(--color-bg); }
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 28px 20px 48px;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-anthropic-sans);
+  font-size: var(--cds-font-size-body);
+}
+
+.dash-select {
+  font: inherit;
+  color: var(--color-fg);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.site-footer {
+  margin-top: var(--cds-gap-xl);
+  padding-top: var(--cds-gap-md);
+  border-top: 1px solid var(--color-border-line);
+  color: var(--color-fg-muted);
+  font-size: var(--cds-font-size-caption);
+  line-height: 1.6;
+}
+.site-footer a { color: inherit; }
+
+@media (max-width: 600px) {
+  body { padding: 18px 12px 36px; }
+}
