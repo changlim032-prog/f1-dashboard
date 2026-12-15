@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css?v=20261215f">
+<link rel="stylesheet" href="theme.css?v=20261215g">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js?v=20261215f"></script>
+<script src="dash-shim.js?v=20261215g"></script>
 </head>
 <body>
 <style>
@@ -2579,6 +2579,16 @@ dash.draw('refs', function (el) {
       h.classList.toggle('on', w.offsetParent !== null && w.scrollWidth > w.clientWidth + 4);
     });
   }
+  // 숨은 탭에서 기본 폭으로 그려진 그래프는, 보일 때 실제 폭으로 다시 그려서 확대(글씨 커짐)를 막음
+  var ro = new ResizeObserver(function (es) {
+    es.forEach(function (e) {
+      var el = e.target, sv = el.querySelector(':scope > svg'), w = el.clientWidth;
+      if (!sv || !w || !el.dataset.draw) return;
+      var vb = +(sv.getAttribute('viewBox') || '').split(' ')[2];
+      if (vb && Math.abs(vb - w) > 12 && !(vb > w && el.closest('.f1-scroll'))) dash.draw(el.dataset.draw);
+    });
+  });
+  document.querySelectorAll('.f1-chart[data-draw]').forEach(function (el) { ro.observe(el); });
   var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(swipe, 300); }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(swipe, 300); });
 })();
