@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css?v=20261215c">
+<link rel="stylesheet" href="theme.css?v=20261215d">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js?v=20261215c"></script>
+<script src="dash-shim.js?v=20261215d"></script>
 </head>
 <body>
 <style>
@@ -30,12 +30,14 @@
 .f1-panel { display: grid; gap: var(--cds-gap-xl); }
 .f1-panel[hidden], #season-bar[hidden] { display: none; }
 .f1-h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+.f1-take { margin: var(--cds-gap-sm) 0; padding: 8px 12px; border-left: 3px solid var(--f1-top4); border-radius: 4px; background: color-mix(in srgb, var(--f1-top4) 9%, transparent); color: var(--color-fg); line-height: 1.55; max-width: 80ch; }
+.f1-take-k { display: inline-block; font-size: 12px; font-weight: 600; color: var(--f1-top4); margin-right: 4px; }
 .f1-sub { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 75ch; line-height: 1.5; }
 .f1-block { display: grid; gap: var(--cds-gap-md); min-width: 0; }
 .f1-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-xl); }
 .f1-chart { position: relative; min-height: 260px; min-width: 0; }
 .f1-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.f1-chart text { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.f1-chart text { fill: var(--cds-text-secondary); font-size: 12.5px; font-family: var(--font-anthropic-sans); }
 .f1-chart .f1-strong { fill: var(--color-fg); }
 .f1-chart .domain, .f1-chart .tick line { stroke: var(--cds-chart-axis); }
 .f1-grid line { stroke: var(--cds-chart-grid); }
@@ -49,7 +51,7 @@
 .f1-table th:first-child, .f1-table td:first-child { text-align: left; position: sticky; left: 0; background: var(--color-bg); }
 .f1-table td.f1-l, .f1-table th.f1-l { text-align: left; }
 .f1-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.f1-pill { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--color-border-line); font-size: 11px; color: var(--color-fg-muted); margin-right: 3px; }
+.f1-pill { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--color-border-line); font-size: 12px; color: var(--color-fg-muted); margin-right: 3px; }
 .f1-pill.on { color: var(--color-fg); border-color: var(--color-fg-muted); }
 .f1-pill.new { color: var(--color-ok); border-color: var(--color-ok); }
 .f1-pill.out { color: var(--color-bad); border-color: var(--color-bad); }
@@ -291,6 +293,7 @@
         <p class="f1-sub">가로축은 그 타이어로 달린 랩 수, 세로축은 같은 드라이버의 그 경기 평균 랩보다 몇 초 느린지(+)·빠른지(−)이고, 서킷마다 구한 값의 중앙값입니다. 연료가 줄고 노면에 고무가 깔려 경기 내내 다 같이 빨라지는 몫은 경기마다 데이터에서 재서 뺐습니다. 곡선이 가파르게 올라갈수록 빨리 닳는 타이어입니다. 경기 초반 소프트는 차들이 몰려 막히는 일이 많아서, 새 타이어끼리의 높낮이보다 기울기가 더 믿을 만합니다. 젖은 경기와 세이프티카 랩은 뺐습니다.</p>
       </div>
       <div class="f1-legend" aria-hidden="true"><span><i style="background:var(--color-bad)"></i>소프트</span><span><i style="background:var(--color-warn)"></i>미디엄</span><span><i style="background:var(--color-fg-muted)"></i>하드</span></div>
+      <p class="f1-take"><span class="f1-take-k">한눈에</span> 선이 <b>위로 올라갈수록 느려진</b> 거예요. 곡선이 가파를수록 빨리 닳는 타이어이고, 아래 버튼으로 특정 랩에서 몇 초 차이인지 볼 수 있어요.</p>
       <div class="f1-chart" data-draw="circ-tyreage" data-source="tyre_age" id="circ-tyreage" style="min-height:300px"></div>
     </div>
     <div class="f1-block" id="circ-wheels-block">
@@ -362,6 +365,7 @@
           <p class="f1-sub">이 경기에서 타이어 나이(랩)마다, 같은 드라이버의 평균 랩보다 몇 초 느렸는지입니다. 경기 내내 다 같이 빨라지는 몫(연료·노면)은 뺐고, 3대 이상 달린 랩만 그렸습니다.</p>
         </div>
         <div class="f1-legend" aria-hidden="true"><span><i style="background:var(--color-bad)"></i>소프트</span><span><i style="background:var(--color-warn)"></i>미디엄</span><span><i style="background:var(--color-fg-muted)"></i>하드</span></div>
+        <p class="f1-take"><span class="f1-take-k">한눈에</span> 선이 <b>위로 올라갈수록 느려진</b> 거예요. 곡선이 가파를수록 빨리 닳는 타이어이고, 아래 버튼으로 특정 랩에서 몇 초 차이인지 볼 수 있어요.</p>
         <div class="f1-chart" data-draw="det-tyreage" data-source="tyre_age" id="det-tyreage" style="min-height:240px"></div>
         <div>
           <h2 class="f1-h2">바퀴별 타이어 혹사 정도 (추정)</h2>
@@ -808,6 +812,11 @@ window.F1 = {
       hide: function () { t.hidden = true; }
     };
   },
+  take: function (el, html) {  // one-line takeaway shown right above a chart
+    var host = el.closest('.f1-scroll') || el, p = host.previousElementSibling;
+    if (!p || !p.classList.contains('f1-take')) { p = document.createElement('p'); p.className = 'f1-take'; host.parentNode.insertBefore(p, host); }
+    p.innerHTML = '<span class="f1-take-k">한눈에</span> ' + html;
+  },
   svg: function (el, w, h, label) {
     var s = d3.select(el).append('svg').attr('viewBox', '0 0 ' + w + ' ' + h).attr('width', '100%')
       .attr('role', 'img').attr('aria-label', label);
@@ -905,6 +914,8 @@ dash.draw('car-strips', function (el) {
     { k: 'deg', name: '타이어 관리', unit: '초/랩', d: 3, flip: true, note: '결승 랩당 기록 증가, 작을수록 오른쪽' }
   ];
   el.replaceChildren();
+  (function () { function top(k) { var t = teams.filter(function (r) { return r[k] !== null && r[k] !== undefined; }).sort(function (a, b) { return b[k] - a[k]; })[0]; return t ? (t.name || t.team) : '—'; }
+    F.take(el, '점 하나가 한 팀이고, <b>오른쪽일수록 좋아요</b>. 직선 속도 1위 <b>' + top('st_rel') + '</b> · 고속 코너 1위 <b>' + top('high') + '</b> · 파워유닛 1위 <b>' + top('pu_kw') + '</b>'); })();
   var W = Math.max(el.clientWidth, 300), narrow = W < 520, rh = narrow ? 54 : 46;
   var m = narrow ? { t: 14, r: 8, b: 12, l: 76 } : { t: 4, r: 120, b: 12, l: 96 }, H = m.t + m.b + rh * mets.length;
   var svg = F.svg(el, W, H, (F.unit() === 'driver' ? '드라이버별' : '팀별') + ' 레이스카 성능 9가지 지표 비교');
@@ -933,8 +944,8 @@ dash.draw('car-strips', function (el) {
     else svg.append('text').attr('x', W - m.r + 6).attr('y', gy).attr('dy', '0.35em').text('1위 ' + (F.unit() === 'driver' ? b.driver : short(b.name)));
     var fmtv = function (v) { return (mt.sign ? F.signed(v, mt.d) : F.num(v, mt.d)) + ' ' + mt.unit; };
     var lo = mt.flip ? ex[1] : ex[0], hi = mt.flip ? ex[0] : ex[1];
-    svg.append('text').attr('x', m.l + 8).attr('y', gy + 17).style('font-size', '10px').style('fill', 'var(--cds-text-secondary)').text(fmtv(lo));
-    svg.append('text').attr('x', W - m.r - 8).attr('y', gy + 17).attr('text-anchor', 'end').style('font-size', '10px').style('fill', 'var(--cds-text-secondary)').text(fmtv(hi));
+    svg.append('text').attr('x', m.l + 8).attr('y', gy + 17).style('font-size', '12px').style('fill', 'var(--cds-text-secondary)').text(fmtv(lo));
+    svg.append('text').attr('x', W - m.r - 8).attr('y', gy + 17).attr('text-anchor', 'end').style('font-size', '12px').style('fill', 'var(--cds-text-secondary)').text(fmtv(hi));
   });
 });
 
@@ -944,6 +955,8 @@ dash.draw('team-scatter', function (el) {
   if (!F.ok(ids)) return F.wait(el, ids);
   var rows = F.perfRows().filter(function (r) { return r.st_rel !== null && r.high !== null; });
   el.replaceChildren();
+  if (rows.length) { var sb = rows.slice().sort(function (a, b) { return (b.st_rel + b.high) - (a.st_rel + a.high); })[0];
+    F.take(el, '오른쪽 위로 갈수록 직선과 고속 코너 모두 빠른 차예요. 가장 오른쪽 위: <b>' + (sb.name || sb.team) + '</b>.'); }
   var W = Math.max(el.clientWidth, 300), H = Math.min(420, Math.max(300, W * 0.55));
   var m = { t: 16, r: 24, b: 44, l: 52 };
   var svg = F.svg(el, W, H, '팀별 직선 속도 우위와 고속 코너 속도 우위 산점도');
@@ -1039,6 +1052,7 @@ dash.draw('team-heat', function (el) {
     return d3.median(byTeam.get(a), function (r) { return r.gap_pct; }) - d3.median(byTeam.get(b), function (r) { return r.gap_pct; });
   });
   el.replaceChildren();
+  if (teams.length) F.take(el, '<b>' + teams[0] + '</b>의 칸이 가장 진해요. 진할수록 그 서킷 폴 기록에 가까웠다는 뜻이에요(숫자 = 폴과의 차이 %).');
   var cell = 34, lw = F.unit() === 'driver' ? 150 : 118, top = 70;
   var W = Math.max(lw + cell * circ.length + 8, el.clientWidth), H = top + cell * teams.length + 6;
   var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('role', 'img')
@@ -1061,7 +1075,7 @@ dash.draw('team-heat', function (el) {
         .on('pointermove', function (e) { tip.show(e, t + ' · ' + c.name_ko, r ? ['예선 갭 ' + F.num(r.gap_pct, 2) + '%', '최고 랩 ' + F.lap(r.lap) + ' (' + r.driver + ')', '스피드트랩 ' + (r.st || '—') + ' km/h'].concat(r.mate ? ['팀메이트 ' + r.mate + ' 대비 ' + F.signed(r.mate_gap, 3) + '%'] : []) : ['계측 끊김으로 제외']); })
         .on('pointerleave', tip.hide);
       if (r) svg.append('text').attr('x', gx + cell / 2).attr('y', gy + cell / 2).attr('dy', '0.35em').attr('text-anchor', 'middle')
-        .style('fill', op > 0.55 ? 'var(--color-bg)' : 'var(--color-fg)').style('pointer-events', 'none').style('font-size', '10px')
+        .style('fill', op > 0.55 ? 'var(--color-bg)' : 'var(--color-fg)').style('pointer-events', 'none').style('font-size', '11px')
         .text(r.gap_pct < 0.005 ? '0' : r.gap_pct.toFixed(1));
     });
   });
@@ -1106,16 +1120,17 @@ dash.draw('circ-ot', function (el) {
   var rows = dash.data('circuits').data.filter(function (c) { return F.inCal(c, cal) && c.overtakes !== null; })
     .sort(function (a, b) { return b.overtakes - a.overtakes; });
   el.replaceChildren();
+  if (rows.length) F.take(el, '추월이 가장 많은 곳은 <b>' + rows[0].name_ko + '</b>(' + rows[0].overtakes + '회), 가장 적은 곳은 <b>' + rows[rows.length - 1].name_ko + '</b>(' + rows[rows.length - 1].overtakes + '회)예요. 진한 막대 = 2랩 이후 추월, 연한 막대 = 1랩 스타트 순위 변동.');
   var W = Math.max(el.clientWidth, 300), bh = 20, m = { t: 8, r: 70, b: 24, l: 150 };
   var H = m.t + m.b + bh * rows.length;
   var svg = F.svg(el, W, H, '서킷별 결승 추월 횟수 막대그래프');
   var x = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return Math.max(r.overtakes, r.lap1_moves || 0); }) || 1]).nice().range([m.l, W - m.r]);
   var y = d3.scaleBand().domain(rows.map(function (r) { return r.circuit; })).range([m.t, H - m.b]).padding(0.2);
   svg.append('g').attr('class', 'f1-grid').selectAll('line').data(x.ticks(5)).join('line').attr('x1', x).attr('x2', x).attr('y1', m.t).attr('y2', H - m.b);
-  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(5));
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(5).tickFormat(function (v) { return v + '회'; }));
   var tip = F.tip(el);
   var g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', function (r) { return 'translate(0,' + y(r.circuit) + ')'; });
-  g.append('rect').attr('x', m.l).attr('height', y.bandwidth()).attr('width', function (r) { return x(r.lap1_moves || 0) - m.l; }).style('fill', 'var(--cds-chart-muted)').style('fill-opacity', 0.45);
+  g.append('rect').attr('x', m.l).attr('height', y.bandwidth()).attr('width', function (r) { return x(r.lap1_moves || 0) - m.l; }).style('fill', 'var(--cds-chart-muted)').style('fill-opacity', 0.75);
   g.append('rect').attr('x', m.l).attr('y', y.bandwidth() * 0.2).attr('height', y.bandwidth() * 0.6).attr('width', function (r) { return x(r.overtakes) - m.l; }).style('fill', dash.colors[0]);
   g.append('text').attr('x', m.l - 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'f1-strong')
     .text(function (r) { return r.name_ko.split(' · ').pop() + (r.wet_race ? ' (젖음)' : ''); });
@@ -1241,7 +1256,7 @@ dash.draw('det-map', function (el) {
     .style('stroke', 'var(--color-fg)').style('stroke-width', 0.8)
     .on('pointermove', function (e, q) { var r = gm[q[0]]; tip.show(e, 'T' + q[0], r ? ['최저속도 ' + F.num(r.vmin, 0) + ' km/h (' + r.cls + ')', '추정 횡G ' + (r.glat === null ? '—' : F.num(r.glat, 1) + ' G') + (r.radius_m ? ' · 반경 ' + r.radius_m + 'm' : ''), '추월 ' + r.overtakes + '회'] : ['계측 없음']); })
     .on('pointerleave', tip.hide);
-  g.append('text').attr('class', 'f1-strong').attr('x', 9).attr('y', -7).style('font-size', '10px').style('pointer-events', 'none').text(function (q) { return q[0]; });
+  g.append('text').attr('class', 'f1-strong').attr('x', 9).attr('y', -7).style('font-size', '12px').style('pointer-events', 'none').text(function (q) { return q[0]; });
   if (window.F1state.mapOv && dash.data('h_teams').status === 'ok') {
     var t4 = dash.data('h_teams').data.filter(function (t) { return t.season === c.season; }).sort(function (a, b) { return a.pos - b.pos; }).slice(0, 4).map(function (t) { return t.team; });
     var allOv = f1Rows('overtake_points'), n4 = allOv.filter(function (r) { return r.top4; }).length;
@@ -1449,6 +1464,8 @@ dash.draw('q-chart', function (el) {
   if (!F.ok(['circuits'])) return F.wait(el, ['circuits']);
   var rows = dash.data('circuits').data.filter(function (c) { return c.season === F.S() && c.pred_err !== null && !c.mixed_quali; }).sort(function (a, b) { return b.pred_err - a.pred_err; });
   el.replaceChildren();
+  if (rows.length) { var qb = rows.slice().sort(function (a, b) { return Math.abs(b.pred_err) - Math.abs(a.pred_err); })[0];
+    F.take(el, '막대가 0에 가까울수록 예측이 잘 맞은 거예요. 가장 크게 빗나간 곳: <b>' + qb.name_ko + '</b> (' + F.signed(qb.pred_err, 2) + '초).'); }
   var W = Math.max(el.clientWidth, 300), bh = 24, m = { t: 8, r: 60, b: 28, l: 150 }, H = m.t + m.b + bh * rows.length;
   var svg = F.svg(el, W, H, '서킷별 실제 폴 기록과 예측 폴 기록의 차이');
   var vals = rows.map(function (r) { return r.pred_err; }).concat(rows.filter(function (r) { return r.ideal; }).map(function (r) { return r.ideal - r.pred_pole; }));
@@ -1584,6 +1601,7 @@ dash.draw('h-wins', function (el) {
   var tot = {}, col = {};
   rows.forEach(function (r) { tot[r.lineage] = (tot[r.lineage] || 0) + r.wins; col[r.lineage] = r.colour; });
   var lines = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; });
+  F.take(el, '1998년 이후 가장 많이 이긴 팀은 <b>' + lines[0] + '</b>(' + tot[lines[0]] + '승)이에요. 막대가 높을수록 그해 우승이 많아요.');
   var bySeason = {};
   rows.forEach(function (r) { var k = bySeason[r.season] = bySeason[r.season] || {}; k[r.lineage] = (k[r.lineage] || 0) + r.wins; });
   var data = seasons.map(function (s) { var o = { season: s }; lines.forEach(function (l) { o[l] = (bySeason[s] || {})[l] || 0; }); return o; });
@@ -2242,7 +2260,7 @@ dash.draw('h-regera', function (el) {
     svg.append('text').attr('x', flip ? xm - 4 : xm + 4).attr('y', Hh - m.b - 6).attr('text-anchor', flip ? 'end' : 'start')
       .style('font-size', '11px').style('fill', 'var(--color-fg-muted)').text(r.year + ' 규정 변화');
   }
-  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 14).style('font-size', '10px').style('fill', 'var(--color-fg-muted)').text('↑ 빨라짐');
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 14).style('font-size', '12px').style('fill', 'var(--color-fg-muted)').text('↑ 빨라짐');
   var tip = F.tip(el);
   [['fl_pct', flm ? dash.colors[0] : 'var(--color-fg-muted)', flm ? null : '4 3'], ['q_pct', dash.colors[0], null]].forEach(function (s) {
     var pts = rows.filter(function (t) { return t[s[0]] !== null; });
@@ -2261,7 +2279,7 @@ dash.draw('h-regera', function (el) {
       .on('pointerleave', tip.hide);
     if (s[0] === (flm ? 'fl_pct' : 'q_pct') && !narrow) svg.append('g').selectAll('text').data(pts.filter(function (t) { return t.season !== ref; })).join('text')
       .attr('x', function (t) { return x(t.season); }).attr('y', function (t) { return y(t[s[0]]) - 9; }).attr('text-anchor', 'middle')
-      .style('font-size', '10px').text(function (t) { return F.signed(t[s[0]], 1); });
+      .style('font-size', '12px').text(function (t) { return F.signed(t[s[0]], 1); });
   });
 });
 
@@ -2301,7 +2319,7 @@ dash.draw('h-eracirc', function (el) {
       })
       .on('pointerleave', tip.hide);
     svg.append('text').attr('x', (v >= 0 ? x1 : x(0)) + 4).attr('y', yy + rh / 2).attr('dy', '0.35em')  // beside the zero line, clear of the names
-      .style('font-size', '10px').text(F.signed(v, 1) + '%');
+      .style('font-size', '12px').text(F.signed(v, 1) + '%');
   });
 });
 
@@ -2344,7 +2362,7 @@ dash.draw('h-eracatch', function (el) {
   svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--color-warn)').style('stroke-width', 1.5).style('stroke-dasharray', '4 3');
   svg.append('text').attr('x', W - m.r - 4).attr('y', y(0) - 5).attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg-muted)')
     .text(narrow ? '옛 시대 최고' : r.ep_label + ' 최고 기록');
-  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 4).style('font-size', '10px').style('fill', 'var(--color-fg-muted)').text('↑ 빨라짐');
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 4).style('font-size', '12px').style('fill', 'var(--color-fg-muted)').text('↑ 빨라짐');
   var tip = F.tip(el);
   svg.append('path').attr('d', d3.line().x(function (s) { return x(s.season); }).y(function (s) { return y(s.med); })(stat))
     .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2).style('pointer-events', 'none');
@@ -2356,7 +2374,7 @@ dash.draw('h-eracatch', function (el) {
     })
     .on('pointerleave', tip.hide);
   svg.append('g').selectAll('text').data(stat).join('text').attr('x', function (s) { return x(s.season); })
-    .attr('y', function (s) { return y(s.med) + (s.med > 0 ? 16 : -9); }).attr('text-anchor', 'middle').style('font-size', '10px')
+    .attr('y', function (s) { return y(s.med) + (s.med > 0 ? 16 : -9); }).attr('text-anchor', 'middle').style('font-size', '12px')
     .text(function (s) { return F.signed(s.med, 1) + '%' + (narrow ? '' : ' · ' + s.beat + '/' + s.n + '곳 경신'); });
 
   // 2) circuit x season table: green = beat the old record, red = still slower (darker = bigger gap)
@@ -2382,7 +2400,7 @@ dash.draw('h-eracatch', function (el) {
     years.forEach(function (yv, j) {
       var v = c.byY[yv], gx = lw + j * cell;
       if (!v) {
-        svg2.append('text').attr('x', gx + cell / 2).attr('y', gy + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', '10px').text('·');
+        svg2.append('text').attr('x', gx + cell / 2).attr('y', gy + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', '12px').text('·');
         return;
       }
       var op = v.wet ? 0.3 : Math.max(0.15, Math.min(Math.abs(v.gap_pct), 5) / 5);
@@ -2397,7 +2415,7 @@ dash.draw('h-eracatch', function (el) {
         })
         .on('pointerleave', tip.hide);
       svg2.append('text').attr('x', gx + cell / 2).attr('y', gy + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('pointer-events', 'none')
-        .style('font-size', '10px').style('fill', !v.wet && op > 0.6 ? 'var(--color-bg)' : 'var(--color-fg)')
+        .style('font-size', '11px').style('fill', !v.wet && op > 0.6 ? 'var(--color-bg)' : 'var(--color-fg)')
         .text(v.wet ? '비' : pc(v.gap_pct));
     });
   });
@@ -2434,7 +2452,7 @@ dash.draw('h-regcirc', function (el) {
       })
       .on('pointerleave', tip.hide);
     svg.append('text').attr('x', v >= 0 || Math.abs(v) > lim ? x1 + 4 : x0 - 4).attr('y', y + rh / 2).attr('dy', '0.35em')
-      .attr('text-anchor', v >= 0 || Math.abs(v) > lim ? 'start' : 'end').style('font-size', '10px')
+      .attr('text-anchor', v >= 0 || Math.abs(v) > lim ? 'start' : 'end').style('font-size', '12px')
       .text(F.signed(v, 1) + '%' + (c.wet ? ' 비' : ''));
   });
 });
