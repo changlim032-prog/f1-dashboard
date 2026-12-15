@@ -6,7 +6,8 @@ on the lap A pitted, compare their order at the line on A's pit lap with their o
   overcut : A was ahead, B came out ahead (staying out longer won)
 Inputs : OpenF1 laps / pit / drivers / sessions (cached by collect.py), <out_dir>/outlines.json
 Output : <out_dir>/undercuts.json  rows {season, circuit, lap, kind, by, on, by_team, on_team, gap_before}
-Usage  : python -I undercut.py <cache_dir> <out_dir> [first_year]
+Usage  : python -I undercut.py <cache_dir> <out_dir> [first_year] [last_year]
+         2018-2022 come from the FastF1 store when F1_FF1 names it (ff1_store.py)
 """
 import json
 import os
@@ -15,6 +16,7 @@ from datetime import datetime
 
 CACHE, OUT = sys.argv[1], sys.argv[2]
 FIRST = int(sys.argv[3]) if len(sys.argv) > 3 else 2023
+LAST = int(sys.argv[4]) if len(sys.argv) > 4 else datetime.now().year
 sys.argv = [sys.argv[0], CACHE]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect  # noqa: E402
@@ -28,7 +30,7 @@ def ts(s):
 
 known = {(r["season"], r["circuit"]) for r in json.load(open(os.path.join(os.environ.get("F1_OUTLINES", OUT), "outlines.json"), encoding="utf-8"))["rows"]}
 rows = []
-for year in range(FIRST, datetime.now().year + 1):
+for year in range(FIRST, LAST + 1):
     for s in get("sessions", year=year, session_name="Race"):
         key = (year, s.get("circuit_short_name"))
         if key not in known or not s.get("date_end") or ts(s["date_end"]) > datetime.now().timestamp():

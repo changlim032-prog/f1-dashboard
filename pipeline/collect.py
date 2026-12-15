@@ -11,7 +11,26 @@ BASE = "https://api.openf1.org/v1/"
 _last = [0.0]
 
 
+_FF1 = []
+
+
+def _ff1():
+    """2018-2022 sessions come from the FastF1 store (ff1_store.py) when F1_FF1 names it."""
+    if not _FF1:
+        st = None
+        if os.environ.get("F1_FF1"):
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import ff1_store
+            st = ff1_store.Store(os.environ["F1_FF1"])
+        _FF1.append(st)
+    return _FF1[0]
+
+
 def get(endpoint, **params):
+    st = _ff1()
+    if st is not None and ((endpoint == "sessions" and int(params.get("year", 9999)) < 2023)
+                           or int(params.get("session_key", 0) or 0) >= 2_000_000):
+        return st.get(endpoint, **params)
     url = BASE + endpoint + "?" + urllib.parse.urlencode(params, safe="<>:+")
     key = hashlib.md5(url.encode()).hexdigest()
     path = os.path.join(CACHE, key + ".json")

@@ -51,6 +51,11 @@ KO_NAME = {
     "Jeddah": "사우디 · 제다", "Las Vegas": "라스베이거스", "Lusail": "카타르 · 루사일",
     "Yas Marina Circuit": "아부다비 · 야스 마리나", "Imola": "이탈리아 · 이몰라",
     "Portimao": "포르투갈 · 포르티망", "Istanbul": "튀르키예 · 이스탄불",
+    # 2018-2022 (FastF1); "II" = the second race at one circuit in a season
+    "Paul Ricard": "프랑스 · 폴 리카르", "Hockenheim": "독일 · 호켄하임", "Sochi": "러시아 · 소치",
+    "Mugello": "이탈리아 · 무젤로", "Nürburgring": "독일 · 뉘르부르크링", "Algarve": "포르투갈 · 포르티망",
+    "Spielberg II": "오스트리아 · 레드불 링 (두 번째 경기)", "Silverstone II": "영국 · 실버스톤 (두 번째 경기)",
+    "Sakhir Outer Track": "바레인 · 사키르 바깥 코스", "Losail": "카타르 · 루사일",
 }
 # Jolpica/Ergast circuitId -> OpenF1 circuit_short_name (to borrow earlier-year poles from the records data)
 CID = {"albert_park": "Melbourne", "shanghai": "Shanghai", "suzuka": "Suzuka", "miami": "Miami", "villeneuve": "Montreal",
@@ -59,7 +64,8 @@ CID = {"albert_park": "Melbourne", "shanghai": "Shanghai", "suzuka": "Suzuka", "
        "madring": "Madring", "baku": "Baku", "sepang": "Kuala Lumpur", "marina_bay": "Singapore", "americas": "Austin",
        "rodriguez": "Mexico City", "interlagos": "Interlagos", "bahrain": "Sakhir", "jeddah": "Jeddah",
        "vegas": "Las Vegas", "losail": "Lusail", "yas_marina": "Yas Marina Circuit", "imola": "Imola",
-       "portimao": "Portimao", "istanbul": "Istanbul"}
+       "portimao": "Portimao", "istanbul": "Istanbul",
+       "ricard": "Paul Ricard", "hockenheimring": "Hockenheim", "sochi": "Sochi", "mugello": "Mugello", "nurburgring": "Nürburgring"}
 # 2027 calendar (formula1.com, 16 Sep 2026): circuits by OpenF1 short name, with round
 CAL27 = {"Sakhir": 1, "Jeddah": 2, "Melbourne": 3, "Suzuka": 4, "Shanghai": 5, "Miami": 6, "Montreal": 7,
          "Monte Carlo": 8, "Portimao": 9, "Silverstone": 10, "Spielberg": 11, "Spa-Francorchamps": 12,
@@ -133,7 +139,7 @@ def lap_trace(sk, lap):
 
 
 # minimum car weight with driver (kg) by season, plus ~10 kg of qualifying fuel
-MASS = {2023: 798, 2024: 798, 2025: 800, 2026: 768}
+MASS = {2018: 733, 2019: 743, 2020: 746, 2021: 752, 2022: 798, 2023: 798, 2024: 798, 2025: 800, 2026: 768}
 TREAD = {2026: (280, 375)}  # front, rear tyre width (mm); 305 / 405 before 2026
 SIM_DS = 5.0  # metres between track points handed to the lap simulator
 
@@ -348,7 +354,7 @@ def quali(p):
     mv = get_mv(p["ck"], p["year"])
     rot = float(mv.get("rotation") or 0)
     corners = [dict(number=c["number"], letter=c.get("letter") or "", px=c["trackPosition"]["x"] / 10,
-                    py=c["trackPosition"]["y"] / 10) for c in mv.get("corners", [])]
+                    py=c["trackPosition"]["y"] / 10) for c in (mv.get("corners") or [])]
     teams = {}
     traces = {}
     for tm, l in best.items():
