@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css?v=20261215i">
+<link rel="stylesheet" href="theme.css?v=20261215j">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js?v=20261215i"></script>
+<script src="dash-shim.js?v=20261215j"></script>
 </head>
 <body>
 <style>
@@ -37,7 +37,7 @@
 .f1-take { margin: var(--cds-gap-sm) 0; padding: 8px 12px; border-left: 3px solid var(--f1-top4); border-radius: 4px; background: color-mix(in srgb, var(--f1-top4) 9%, transparent); color: var(--color-fg); line-height: 1.55; max-width: 80ch; }
 .f1-take-k { display: inline-block; font-size: 12px; font-weight: 600; color: var(--f1-top4); margin-right: 4px; }
 .f1-sub { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 75ch; line-height: 1.5; }
-.f1-block { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+.f1-block { display: grid; gap: var(--cds-gap-md); min-width: 0; align-content: start; }
 .f1-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: var(--cds-gap-xl); }
 .f1-chart { position: relative; min-height: 260px; min-width: 0; }
 .f1-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -381,11 +381,6 @@
         <div class="f1-legend" aria-hidden="true"><span><i style="background:var(--color-bad)"></i>소프트</span><span><i style="background:var(--color-warn)"></i>미디엄</span><span><i style="background:var(--color-fg-muted)"></i>하드</span></div>
         <p class="f1-take"><span class="f1-take-k">한눈에</span> 선이 <b>위로 올라갈수록 느려진</b> 거예요. 곡선이 가파를수록 빨리 닳는 타이어이고, 아래 버튼으로 특정 랩에서 몇 초 차이인지 볼 수 있어요.</p>
         <div class="f1-chart" data-draw="det-tyreage" data-source="tyre_age" id="det-tyreage" style="min-height:240px"></div>
-        <div>
-          <h2 class="f1-h2">바퀴별 타이어 혹사 정도 (추정)</h2>
-          <p class="f1-sub">위에서 내려다본 차입니다. 진할수록, 숫자가 25%보다 클수록 그 타이어가 한 바퀴 동안 더 많은 일을 했다는 뜻입니다. 폴 랩의 속도·주행 선으로 계산한 추정치입니다.</p>
-        </div>
-        <div class="f1-chart" data-draw="det-wheels" data-source="wheels" id="det-wheels" style="min-height:220px"></div>
       </div>
       <div class="f1-block" id="det-q-block">
         <div>
@@ -393,6 +388,11 @@
           <p class="f1-sub">예측 폴은 작년 폴 기록에 같은 시즌 다른 서킷들의 (올해 폴 ÷ 작년 폴) 배율 중앙값을 곱한 값, 이론상 최고는 세션 최고 섹터 3개를 더한 값입니다.</p>
         </div>
         <div class="f1-chart" data-draw="det-q" data-source="circuits" id="det-q" style="min-height:160px"></div>
+        <div>
+          <h2 class="f1-h2">바퀴별 타이어 혹사 정도 (추정)</h2>
+          <p class="f1-sub">위에서 내려다본 차입니다. 진할수록, 숫자가 25%보다 클수록 그 타이어가 한 바퀴 동안 더 많은 일을 했다는 뜻입니다. 폴 랩의 속도·주행 선으로 계산한 추정치입니다.</p>
+        </div>
+        <div class="f1-chart" data-draw="det-wheels" data-source="wheels" id="det-wheels" style="min-height:220px"></div>
       </div>
     </div>
   </section>
