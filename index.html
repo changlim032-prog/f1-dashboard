@@ -92,7 +92,7 @@
 
 <div class="f1">
   <header id="intro">
-    <p class="f1-eyebrow">OpenF1 계측 2023~2026 · Jolpica 기록 2014~2026</p>
+    <p class="f1-eyebrow">OpenF1 계측 2023~<span class="f1-ylast">2026</span> · Jolpica 기록 2014~<span class="f1-ylast">2026</span> · 최근 반영 <span id="f1-fresh">—</span></p>
     <h1 class="f1-title">F1 데이터 랩 2014~2027</h1>
     <p class="f1-lede" data-read lang="ko">2026 시즌 <b data-draw="lede-rounds" data-source="kpi" data-field="value" data-where="metric=rounds">—</b>개 그랑프리의 예선 랩을 비교하면, 한 바퀴가 가장 빠른 팀은 <b data-draw="lede-fast" data-source="kpi" data-field="label" data-where="metric=fast_team">—</b>입니다. 직선 최고속도는 <b data-draw="lede-st" data-source="kpi" data-field="label" data-where="metric=st_team">—</b>, 고속 코너 통과 속도는 <b data-draw="lede-hi" data-source="kpi" data-field="label" data-where="metric=hi_team">—</b>가 가장 앞섭니다. 2025년과 같은 서킷끼리 비교하면 2026년 새 규정 차의 폴 기록은 중앙값 기준 <b data-draw="lede-ratio" data-source="kpi" data-field="value" data-where="metric=pole_ratio">—</b>% 느려졌습니다.</p>
     <div class="f1-kpis">
@@ -243,7 +243,7 @@
     <div class="f1-block" id="circ-table-block">
       <div>
         <h2 class="f1-h2">서킷 특성표</h2>
-        <p class="f1-sub">위에서 고른 시즌에 열린 서킷입니다(2026년은 아부다비까지 23경기). 최고속도는 예선 랩 텔레메트리 최고값, 제동 G는 각 팀 최고 랩의 최대 감속 중앙값입니다.</p>
+        <p class="f1-sub">위에서 고른 시즌에 열린 서킷입니다. 최고속도는 예선 랩 텔레메트리 최고값, 제동 G는 각 팀 최고 랩의 최대 감속 중앙값입니다.</p>
       </div>
       <div class="f1-scroll">
         <table class="f1-table" data-source="circuits" data-row-key="key" id="circ-table">
@@ -390,8 +390,8 @@
     </div>
     <div class="f1-block" id="q-forecast-block">
       <div>
-        <h2 class="f1-h2">2026년에 빠졌던 서킷의 예상 폴</h2>
-        <p class="f1-sub">2026년에 열리지 않은 서킷의 2025년 폴 기록에 2026 시즌 배율 중앙값을 곱한 값입니다. 시즌 선택과 상관없이 2026 규정 기준이고, 같은 규정이 2027년에도 이어진다고 가정했습니다.</p>
+        <h2 class="f1-h2">최신 시즌에 아직 열리지 않은 서킷의 예상 폴</h2>
+        <p class="f1-sub">가장 최근 시즌에 아직 열리지 않은 서킷의 직전 해 폴 기록에, 최근 시즌의 배율(올해 폴 ÷ 작년 폴) 중앙값을 곱한 값입니다. 시즌 선택과 상관없이 2026 규정 기준이고, 같은 규정이 2027년에도 이어진다고 가정했습니다.</p>
       </div>
       <div class="f1-cards" data-draw="q-forecast" data-source="circuits" id="q-forecast"></div>
     </div>
@@ -648,7 +648,7 @@
     <div class="f1-method" data-read lang="ko">
       <h2 class="f1-h2">어떻게 계산했나</h2>
       <h3>데이터</h3>
-      <p>계측값은 OpenF1 공개 API(공식 F1 라이브 타이밍을 정리해 무료로 제공하는 서비스)에서 받은 랩 기록, 차량 텔레메트리(속도·스로틀·브레이크, 초당 약 4회), 위치 좌표(초당 약 4회), 타이어 스틴트, 피트 기록, 추월 기록입니다. OpenF1은 2023년부터 있어서 계측 분석은 2023·2024·2025·2026 시즌 전 경기(2026년은 호주~아부다비 23경기)입니다. 코너 번호와 위치는 MultiViewer 서킷 정보를 썼습니다.</p>
+      <p>계측값은 OpenF1 공개 API(공식 F1 라이브 타이밍을 정리해 무료로 제공하는 서비스)에서 받은 랩 기록, 차량 텔레메트리(속도·스로틀·브레이크, 초당 약 4회), 위치 좌표(초당 약 4회), 타이어 스틴트, 피트 기록, 추월 기록입니다. OpenF1은 2023년부터 있어서 계측 분석은 2023년부터 <span id="f1-cover">최근 경기</span>까지입니다. 코너 번호와 위치는 MultiViewer 서킷 정보를 썼습니다.</p>
       <h3>2014~2026 기록</h3>
       <p>'1998~2026 역사' 탭은 Jolpica F1 API(옛 Ergast API를 이어받은 무료 기록 서비스)의 결승 결과, 예선 기록, 피트 스톱, 시즌 순위입니다. 이 기간에는 차량 센서 기록이 공개되지 않아 코너 G·최고속도·추월 위치 같은 계측 분석은 없습니다. 폴 기록은 1위 드라이버의 가장 마지막 예선 단계(Q3, 없으면 Q2·Q1) 기록이고, 피트 시간은 피트 레인에 들어가서 나올 때까지 걸린 시간(60초가 넘는 수리·적기 정지는 제외)입니다.</p>
       <h3>팀 성능</h3>
@@ -677,7 +677,7 @@
       <h3>예선 예측</h3>
       <p>예측 폴 = 그 서킷의 작년 폴 × 같은 시즌 다른 서킷들의 (올해 폴 ÷ 작년 폴) 중앙값입니다. 2023년의 작년(2022) 폴은 Jolpica 기록을 썼습니다. 자기 서킷은 계산에서 뺐고(교차 검증), 젖은 예선(공식 폴보다 다른 시점 랩이 0.4초 이상 빨랐던 세션, 또는 배율이 그 시즌 중앙값보다 4% 넘게 느렸던 세션)은 배율 계산에서 뺐습니다. 작년 예선이 젖었던 서킷(배율이 중앙값보다 4% 넘게 빨랐던 곳)은 예측 자체를 하지 않았습니다. 다음 시즌 규정 예상도 그해 예선이 젖었으면 건조 예측값을 기준으로 삼았습니다. 이론상 최고는 세션 전체에서 섹터별 최고 기록 3개를 더한 값입니다. 트랙 리밋으로 삭제된 랩이 섞여 있을 수 있습니다.</p>
       <h3>출처</h3>
-      <p>순위·포인트: Jolpica F1 API 시즌 순위(2026년은 아부다비 GP 이후 최종 순위, formula1.com과 대조). 2027 캘린더: formula1.com 2026년 9월 16일 발표와 planetf1.com 일정표. 포르티망·이스탄불: Wikipedia 2021 포르투갈·튀르키예 GP 문서.</p>
+      <p>순위·포인트: Jolpica F1 API 시즌 순위(매주 자동 업데이트, 시즌 중에는 그 시점 순위). 2027 캘린더: formula1.com 2026년 9월 16일 발표와 planetf1.com 일정표. 포르티망·이스탄불: Wikipedia 2021 포르투갈·튀르키예 GP 문서.</p>
     </div>
   </section>
 </div>
@@ -1787,6 +1787,31 @@ function f1UnitHeads() {  // team / driver column heads: only hidden flips, outs
   document.querySelectorAll('#perf-rank .f1-u-drv, #perf-rank-mate').forEach(function (e) { if (e.hidden !== !drv) e.hidden = !drv; });
 }
 dash.onData(function () { f1UnitHeads(); });
+dash.onData(function () {  // seasons, latest race and coverage come from the data, so a weekly update needs no page edit
+  var d = dash.data('circuits');
+  if (d.status !== 'ok' || !d.data.length) return;
+  var rows = d.data.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var last = rows[rows.length - 1], first = rows[0];
+  var seasons = Array.from(new Set(rows.map(function (r) { return r.season; }))).sort(function (a, b) { return b - a; });
+  var sel = document.getElementById('f1-season');
+  if (sel) {
+    var have = Array.from(sel.options).map(function (o) { return +o.value; });
+    seasons.forEach(function (y, i) { if (have.indexOf(y) < 0) sel.insertBefore(new Option(String(y), String(y)), sel.options[i] || null); });
+    if (seasons[0] > window.F1state.season) { window.F1state.season = seasons[0]; }
+    sel.value = String(window.F1state.season);
+  }
+  var hs = dash.data('h_seasons');
+  var ylast = hs.status === 'ok' ? Math.max.apply(null, hs.data.map(function (r) { return r.season; })) : last.season;
+  document.querySelectorAll('.f1-ylast').forEach(function (e) { e.textContent = String(Math.max(ylast, last.season)); });
+  var dt = last.date.split('-');
+  var fresh = document.getElementById('f1-fresh');
+  if (fresh) fresh.textContent = last.season + ' ' + last.name_ko + ' (' + (+dt[1]) + '월 ' + (+dt[2]) + '일)';
+  var cover = document.getElementById('f1-cover');
+  if (cover) {
+    var n = rows.filter(function (r) { return r.season === last.season; }).length;
+    cover.textContent = last.season + ' 시즌 ' + last.name_ko + '(' + n + '경기째)';
+  }
+});
 dash.draw('perf-rank', function (el) {
   var F = window.F1;
   el.replaceChildren();
