@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css?v=20261215g">
+<link rel="stylesheet" href="theme.css?v=20261215h">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js?v=20261215g"></script>
+<script src="dash-shim.js?v=20261215h"></script>
 </head>
 <body>
 <style>
@@ -38,7 +38,7 @@
 .f1-take-k { display: inline-block; font-size: 12px; font-weight: 600; color: var(--f1-top4); margin-right: 4px; }
 .f1-sub { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 75ch; line-height: 1.5; }
 .f1-block { display: grid; gap: var(--cds-gap-md); min-width: 0; }
-.f1-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-xl); }
+.f1-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: var(--cds-gap-xl); }
 .f1-chart { position: relative; min-height: 260px; min-width: 0; }
 .f1-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .f1-chart text { fill: var(--cds-text-secondary); font-size: 12.5px; font-family: var(--font-anthropic-sans); }
@@ -821,6 +821,10 @@ window.F1 = {
     if (!p || !p.classList.contains('f1-take')) { p = document.createElement('p'); p.className = 'f1-take'; host.parentNode.insertBefore(p, host); }
     p.innerHTML = '<span class="f1-take-k">한눈에</span> ' + html;
   },
+  // 화면 높이에 맞춘 그래프 높이: 한 그래프가 화면의 frac 이상을 차지하지 않게
+  fitH: function (h, min, frac) { return Math.round(Math.max(min, Math.min(h, window.innerHeight * (frac || 0.62)))); },
+  // 줄(행) 그래프의 줄 높이: 화면 안에 다 들어오도록 줄이되 min 아래로는 줄이지 않음
+  rowH: function (n, base, min, extra) { return Math.max(min, Math.min(base, (window.innerHeight * 0.62 - (extra || 0)) / Math.max(n, 1))); },
   svg: function (el, w, h, label) {
     var s = d3.select(el).append('svg').attr('viewBox', '0 0 ' + w + ' ' + h).attr('width', '100%')
       .attr('role', 'img').attr('aria-label', label);
@@ -921,6 +925,7 @@ dash.draw('car-strips', function (el) {
   (function () { function top(k) { var t = teams.filter(function (r) { return r[k] !== null && r[k] !== undefined; }).sort(function (a, b) { return b[k] - a[k]; })[0]; return t ? (t.name || t.team) : '—'; }
     F.take(el, '점 하나가 한 팀이고, <b>오른쪽일수록 좋아요</b>. 직선 속도 1위 <b>' + top('st_rel') + '</b> · 고속 코너 1위 <b>' + top('high') + '</b> · 파워유닛 1위 <b>' + top('pu_kw') + '</b>'); })();
   var W = Math.max(el.clientWidth, 300), narrow = W < 520, rh = narrow ? 54 : 46;
+  rh = F.rowH(mets.length, rh, narrow ? 44 : 34, 40);
   var m = narrow ? { t: 14, r: 8, b: 12, l: 76 } : { t: 4, r: 120, b: 12, l: 96 }, H = m.t + m.b + rh * mets.length;
   var svg = F.svg(el, W, H, (F.unit() === 'driver' ? '드라이버별' : '팀별') + ' 레이스카 성능 9가지 지표 비교');
   var tip = F.tip(el);
@@ -961,7 +966,7 @@ dash.draw('team-scatter', function (el) {
   el.replaceChildren();
   if (rows.length) { var sb = rows.slice().sort(function (a, b) { return (b.st_rel + b.high) - (a.st_rel + a.high); })[0];
     F.take(el, '오른쪽 위로 갈수록 직선과 고속 코너 모두 빠른 차예요. 가장 오른쪽 위: <b>' + (sb.name || sb.team) + '</b>.'); }
-  var W = Math.max(el.clientWidth, 300), H = Math.min(420, Math.max(300, W * 0.55));
+  var W = Math.max(el.clientWidth, 300), H = F.fitH(Math.min(420, Math.max(300, W * 0.55)), 260, 0.55);
   var m = { t: 16, r: 24, b: 44, l: 52 };
   var svg = F.svg(el, W, H, '팀별 직선 속도 우위와 고속 코너 속도 우위 산점도');
   var xe = d3.extent(rows, function (r) { return r.st_rel; }), ye = d3.extent(rows, function (r) { return r.high; });
@@ -1058,6 +1063,7 @@ dash.draw('team-heat', function (el) {
   el.replaceChildren();
   if (teams.length) F.take(el, '<b>' + teams[0] + '</b>의 칸이 가장 진해요. 진할수록 그 서킷 폴 기록에 가까웠다는 뜻이에요(숫자 = 폴과의 차이 %).');
   var cell = 34, lw = F.unit() === 'driver' ? 150 : 118, top = 70;
+  cell = Math.round(F.rowH(teams.length, cell, 26, top + 6));
   var W = Math.max(lw + cell * circ.length + 8, el.clientWidth), H = top + cell * teams.length + 6;
   var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('role', 'img')
     .attr('aria-label', '팀과 서킷별 예선 갭 히트맵').style('width', W + 'px');
@@ -1126,6 +1132,7 @@ dash.draw('circ-ot', function (el) {
   el.replaceChildren();
   if (rows.length) F.take(el, '추월이 가장 많은 곳은 <b>' + rows[0].name_ko + '</b>(' + rows[0].overtakes + '회), 가장 적은 곳은 <b>' + rows[rows.length - 1].name_ko + '</b>(' + rows[rows.length - 1].overtakes + '회)예요. 진한 막대 = 2랩 이후 추월, 연한 막대 = 1랩 스타트 순위 변동.');
   var W = Math.max(el.clientWidth, 300), bh = 20, m = { t: 8, r: 70, b: 24, l: 150 };
+  bh = F.rowH(rows.length, bh, 15, m.t + m.b);
   var H = m.t + m.b + bh * rows.length;
   var svg = F.svg(el, W, H, '서킷별 결승 추월 횟수 막대그래프');
   var x = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return Math.max(r.overtakes, r.lap1_moves || 0); }) || 1]).nice().range([m.l, W - m.r]);
@@ -1156,6 +1163,7 @@ dash.draw('circ-tyre', function (el) {
     .sort(function (a, b) { return b[1] - a[1]; }).map(function (d) { return d[0]; });
   el.replaceChildren();
   var W = Math.max(el.clientWidth, 300), bh = 20, m = { t: 8, r: 20, b: 24, l: 150 };
+  bh = F.rowH(order.length, bh, 15, m.t + m.b);
   var H = m.t + m.b + bh * order.length;
   var svg = F.svg(el, W, H, '서킷별 타이어 컴파운드 마모 점그래프');
   var ext = d3.extent(ty, function (t) { return t.deg; });
@@ -1236,8 +1244,10 @@ dash.draw('det-map', function (el) {
   var th = (o.rotation || 0) * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th);
   function rot(x, y) { return [x * cs - y * sn, -(x * sn + y * cs)]; }
   var pts = xs.map(function (x, i) { return rot(x, ys[i]); });
-  var W = Math.max(el.clientWidth, 280), H = Math.min(Math.max(320, W * 0.75), 520), pad = 28;
   var ex = d3.extent(pts, function (p) { return p[0]; }), ey = d3.extent(pts, function (p) { return p[1]; });
+  var W = Math.max(el.clientWidth, 280), pad = 28;
+  // 높이는 트랙 모양에 맞춤(납작한 트랙이면 낮게) — 위아래 빈 공간을 없앰
+  var H = Math.max(220, Math.min((W - 2 * pad) * (ey[1] - ey[0]) / (ex[1] - ex[0]) + 2 * pad, F.fitH(520, 260, 0.66)));
   var k = Math.min((W - 2 * pad) / (ex[1] - ex[0]), (H - 2 * pad) / (ey[1] - ey[0]));
   var ox = (W - k * (ex[1] - ex[0])) / 2 - k * ex[0], oy = (H - k * (ey[1] - ey[0])) / 2 - k * ey[0];
   function P(p) { return [ox + k * p[0], oy + k * p[1]]; }
@@ -1295,7 +1305,7 @@ dash.draw('det-corners', function (el) {
   var c = f1Cur(); el.replaceChildren();
   var rows = f1Rows('corners').sort(function (a, b) { return a.corner - b.corner; });
   if (!rows.length) { var p = document.createElement('div'); p.className = 'f1-fail'; p.textContent = '코너 자료가 없습니다'; el.appendChild(p); return; }
-  var W = Math.max(el.clientWidth, 300), H = 340, m = { t: 14, r: 40, b: 56, l: 44 };
+  var W = Math.max(el.clientWidth, 300), H = F.fitH(340, 280, 0.5), m = { t: 14, r: 40, b: 56, l: 44 };
   var svg = F.svg(el, W, H, c.name_ko + ' 코너별 최저속도와 추정 횡G');
   var x = d3.scaleBand().domain(rows.map(function (r) { return r.corner; })).range([m.l, W - m.r]).padding(0.25);
   var y = d3.scaleLinear().domain([0, Math.max(320, d3.max(rows, function (r) { return r.vmin; }))]).nice().range([H - m.b, m.t]);
@@ -1484,7 +1494,8 @@ dash.draw('q-chart', function (el) {
   el.replaceChildren();
   if (rows.length) { var qb = rows.slice().sort(function (a, b) { return Math.abs(b.pred_err) - Math.abs(a.pred_err); })[0];
     F.take(el, '막대가 0에 가까울수록 예측이 잘 맞은 거예요. 가장 크게 빗나간 곳: <b>' + qb.name_ko + '</b> (' + F.signed(qb.pred_err, 2) + '초).'); }
-  var W = Math.max(el.clientWidth, 300), bh = 24, m = { t: 8, r: 60, b: 28, l: 150 }, H = m.t + m.b + bh * rows.length;
+  var W = Math.max(el.clientWidth, 300), bh = 24, m = { t: 8, r: 60, b: 28, l: 150 }, H;
+  bh = F.rowH(rows.length, bh, 15, m.t + m.b); H = m.t + m.b + bh * rows.length;
   var svg = F.svg(el, W, H, '서킷별 실제 폴 기록과 예측 폴 기록의 차이');
   var vals = rows.map(function (r) { return r.pred_err; }).concat(rows.filter(function (r) { return r.ideal; }).map(function (r) { return r.ideal - r.pred_pole; }));
   var lim = Math.max(1, d3.max(vals, function (v) { return Math.abs(v); }));
@@ -1999,7 +2010,8 @@ dash.draw('sim-rank', function (el) {
   el.replaceChildren();
   if (!rows.length) return;
   var W = Math.max(el.clientWidth, 300), narrow = W < 560, rh = 22;
-  var m = { t: 24, r: narrow ? 64 : 80, b: 8, l: narrow ? 150 : 230 }, H = m.t + m.b + rh * rows.length;
+  var m = { t: 24, r: narrow ? 64 : 80, b: 8, l: narrow ? 150 : 230 };
+  rh = F.rowH(rows.length, rh, 15, m.t + m.b); var H = m.t + m.b + rh * rows.length;
   var svg = F.svg(el, W, H, f1SimTrack().name_ko + '에서 차량별 시뮬레이션 예선 기록');
   var best = rows[0].time, worst = rows[rows.length - 1].time;
   var x = d3.scaleLinear().domain([0, Math.max(worst - best, 0.5)]).range([m.l, W - m.r]);
@@ -2321,7 +2333,8 @@ dash.draw('h-eracirc', function (el) {
   cap.textContent = '서킷마다 ' + r.ep_label + ' 전체에서 가장 빠른 ' + what + '과 ' + r.en_label + ' 전체에서 가장 빠른 ' + what + '을 비교했습니다(두 시대에 모두 열렸고 레이아웃이 같은 서킷 ' + rows.length + '곳). 막대에 마우스를 올리면 기록·연도·드라이버가 보입니다.';
   el.appendChild(cap);
   var W = Math.max(el.clientWidth, 300), rh = 20, narrow = W < 560;
-  var m = { t: 24, r: 70, b: 6, l: narrow ? 120 : 190 }, H = m.t + m.b + rh * rows.length;
+  var m = { t: 24, r: 70, b: 6, l: narrow ? 120 : 190 };
+  rh = F.rowH(rows.length, rh, 15, m.t + m.b); var H = m.t + m.b + rh * rows.length;
   var svg = F.svg(el, W, H, r.year + '년 규정 변화 앞뒤 시대의 서킷별 최고 예선 기록 비교');
   var ext = d3.extent(rows, function (c) { return c.pct; });
   var span = Math.max(ext[1] - ext[0], Math.abs(ext[0]), Math.abs(ext[1]), 1);
@@ -2455,7 +2468,8 @@ dash.draw('h-regcirc', function (el) {
     .sort(function (a, b) { return (a.wet ? 1 : 0) - (b.wet ? 1 : 0) || a.pole_pct - b.pole_pct; });
   if (!rows.length) return;
   var W = Math.max(el.clientWidth, 300), rh = 20, narrow = W < 560;
-  var m = { t: 24, r: 70, b: 6, l: narrow ? 120 : 190 }, H = m.t + m.b + rh * rows.length;
+  var m = { t: 24, r: 70, b: 6, l: narrow ? 120 : 190 };
+  rh = F.rowH(rows.length, rh, 15, m.t + m.b); var H = m.t + m.b + rh * rows.length;
   var svg = F.svg(el, W, H, r.year + '년 규정 변화 직전과 직후의 서킷별 폴 기록 변화');
   var dry = rows.filter(function (c) { return !c.wet; });
   var ext = d3.extent(dry, function (c) { return c.pole_pct; });
@@ -2590,7 +2604,14 @@ dash.draw('refs', function (el) {
   });
   document.querySelectorAll('.f1-chart[data-draw]').forEach(function (el) { ro.observe(el); });
   var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(swipe, 300); }).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(swipe, 300); });
+  var lastVH = window.innerHeight, tv;
+  window.addEventListener('resize', function () {
+    clearTimeout(t); t = setTimeout(swipe, 300);
+    clearTimeout(tv); tv = setTimeout(function () {  // 화면 높이가 크게 바뀌면(창 크기·회전) 보이는 그래프를 다시 그림
+      if (Math.abs(window.innerHeight - lastVH) < 80) return; lastVH = window.innerHeight;
+      document.querySelectorAll('.f1-chart[data-draw]').forEach(function (el) { if (el.offsetParent !== null) dash.draw(el.dataset.draw); });
+    }, 350);
+  });
 })();
 </script>
 </body>
