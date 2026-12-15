@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css?v=20261215h">
+<link rel="stylesheet" href="theme.css?v=20261215i">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js?v=20261215h"></script>
+<script src="dash-shim.js?v=20261215i"></script>
 </head>
 <body>
 <style>
@@ -82,10 +82,12 @@
 .f1-seg button + button { border-left: 1px solid var(--color-border-line); }
 .f1-seg button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .f1-seg button:focus-visible, .f1-years button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
-.f1-years { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.f1-years { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md) var(--cds-gap-xl); }
+.f1-era-g { display: grid; gap: var(--cds-gap-xs); align-content: start; }
+.f1-era-b { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
 .f1-years button { font: inherit; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; background: none; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg-muted); cursor: pointer; min-width: 3.4rem; }
 .f1-years button.reg { border-color: var(--color-warn); }
-.f1-years .f1-era { flex-basis: 100%; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.f1-years .f1-era { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .f1-years button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
 .f1-reg { border: 1px solid var(--color-border-line); border-left: 3px solid var(--color-warn); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); }
 .f1-reg ul { margin: 0; padding-left: 1.2em; line-height: 1.55; }
@@ -93,6 +95,14 @@
 .f1-reg[hidden], .f1-chart[hidden], .f1-reg-none[hidden], .f1-controls[hidden], .f1-table th[hidden], .f1-table td[hidden] { display: none; }
 #h-champ tr { cursor: pointer; }
 #h-champ tr.on td { background: var(--color-panel); }
+@media (min-width: 1100px) {
+  .f1-lede { max-width: 110ch; }
+  .f1-sub { max-width: 120ch; }
+  .f1-take { max-width: none; }
+  .f1-method { max-width: none; columns: 2; column-gap: 48px; }
+  .f1-method h3 { break-after: avoid; }
+  .f1-method p, .f1-method li { break-inside: avoid; }
+}
 @media print { .f1-panel[hidden] { display: grid !important; } .f1-tabs { display: none; } .f1-panel + .f1-panel { break-before: page; } }
 </style>
 
@@ -2157,17 +2167,19 @@ dash.draw('h-years', function (el) {
   el.replaceChildren();
   if (d.status !== 'ok') return;
   var regs = {}; if (dash.data('h_regs').status === 'ok') dash.data('h_regs').data.forEach(function (r) { regs[r.year] = r.name; });
-  var y = f1HYear(), era = null;
+  var y = f1HYear(), era = null, grp = null;
   d.data.slice().sort(function (a, b) { return a.season - b.season; }).forEach(function (s) {
-    if (s.era !== era) {  // one labelled row per era
+    if (s.era !== era) {  // one labelled group per era; groups flow side by side on wide screens
       era = s.era;
-      var lb = document.createElement('span'); lb.className = 'f1-era'; lb.textContent = s.era; el.appendChild(lb);
+      var g = document.createElement('div'); g.className = 'f1-era-g'; el.appendChild(g);
+      var lb = document.createElement('span'); lb.className = 'f1-era'; lb.textContent = s.era; g.appendChild(lb);
+      grp = document.createElement('div'); grp.className = 'f1-era-b'; g.appendChild(grp);
     }
     var b = document.createElement('button'); b.type = 'button'; b.textContent = String(s.season);
     if (regs[s.season]) { b.className = 'reg'; b.title = '규정 변화: ' + regs[s.season]; }
     b.setAttribute('aria-pressed', s.season === y ? 'true' : 'false');
     b.addEventListener('click', function () { f1SetYear(s.season); });
-    el.appendChild(b);
+    grp.appendChild(b);
   });
 });
 
