@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css?v=20261215d">
+<link rel="stylesheet" href="theme.css?v=20261215e">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js?v=20261215d"></script>
+<script src="dash-shim.js?v=20261215e"></script>
 </head>
 <body>
 <style>
@@ -30,6 +30,10 @@
 .f1-panel { display: grid; gap: var(--cds-gap-xl); }
 .f1-panel[hidden], #season-bar[hidden] { display: none; }
 .f1-h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+.f1-sub details summary { cursor: pointer; color: var(--f1-top4); font-weight: 600; display: inline; }
+.f1-sub details { display: inline; }
+.f1-swipe { display: none; font-size: 12px; color: var(--color-fg); opacity: .7; margin: 2px 0 4px; }
+.f1-swipe.on { display: block; }
 .f1-take { margin: var(--cds-gap-sm) 0; padding: 8px 12px; border-left: 3px solid var(--f1-top4); border-radius: 4px; background: color-mix(in srgb, var(--f1-top4) 9%, transparent); color: var(--color-fg); line-height: 1.55; max-width: 80ch; }
 .f1-take-k { display: inline-block; font-size: 12px; font-weight: 600; color: var(--f1-top4); margin-right: 4px; }
 .f1-sub { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 75ch; line-height: 1.5; }
@@ -1693,8 +1697,7 @@ dash.draw('h-qgap', function (el) {
     return { line: kv[0], colour: kv[1][0].colour, pts: Array.from(m, function (p) { return { season: p[0], v: p[1] }; }).sort(function (a, b) { return a.season - b.season; }) };
   });
   var narrow = el.clientWidth < 520;
-  if (narrow) H.legend(el, series.filter(function (s) { return s.pts[s.pts.length - 1].season === lastS; }).map(function (s) { return [s.line, s.colour]; }));
-  var W = Math.max(el.clientWidth, 280), Hh = 300, m = { t: 12, r: narrow ? 12 : 96, b: 28, l: 40 };
+  var W = Math.max(el.clientWidth, 280), Hh = 312, m = { t: 26, r: narrow ? 12 : 96, b: 28, l: 40 };
   var svg = F.svg(el, W, Hh, '시즌별 팀 계보의 예선 랩 갭(%)');
   var x = d3.scalePoint().domain(seasons).range([m.l, W - m.r]).padding(0.3);
   var cap = Math.min(6, d3.max(all, function (r) { return r.q_gap; }));
@@ -1705,29 +1708,38 @@ dash.draw('h-qgap', function (el) {
   var every = narrow ? 3 : 2;
   svg.append('g').attr('transform', 'translate(0,' + (Hh - m.b) + ')').call(d3.axisBottom(x).tickValues(seasons.filter(function (v, i) { return i % every === 0; })).tickFormat(String));
   var line = d3.line().x(function (p) { return x(p.season); }).y(function (p) { return y(Math.min(p.v, cap)); });
+  // highlight the 3 fastest lineages of the latest season; the rest go grey
+  var top3 = series.filter(function (s) { return s.pts[s.pts.length - 1].season === lastS; })
+    .sort(function (a, b) { return a.pts[a.pts.length - 1].v - b.pts[b.pts.length - 1].v; }).slice(0, 3);
+  series.forEach(function (s) { s.hi = top3.indexOf(s) >= 0; });
+  series.sort(function (a, b) { return a.hi - b.hi; });
+  var baseOp = function (s) { return s.hi ? 1 : 0.35; };
+  var colOf = function (s) { return s.hi ? s.colour : 'var(--cds-chart-muted)'; };
+  svg.append('text').attr('x', 2).attr('y', 12).style('font-size', '12px').style('fill', 'var(--color-fg)').text('↑ 빠름 (0%가 그 주말 최고 랩)');
   var paths = svg.append('g').selectAll('path').data(series).join('path').attr('d', function (s) { return line(s.pts); })
-    .style('fill', 'none').style('stroke', function (s) { return s.colour; }).style('stroke-width', 2).style('stroke-opacity', 0.85);
+    .style('fill', 'none').style('stroke', colOf).style('stroke-width', function (s) { return s.hi ? 2.6 : 1.4; }).style('stroke-opacity', baseOp);
   var tip = F.tip(el);
   svg.append('g').selectAll('g').data(series).join('g')
     .selectAll('circle').data(function (s) { return s.pts.map(function (p) { return { s: s, p: p }; }); }).join('circle')
     .attr('cx', function (d) { return x(d.p.season); }).attr('cy', function (d) { return y(Math.min(d.p.v, cap)); }).attr('r', 3.2)
-    .style('fill', function (d) { return d.s.colour; }).style('stroke', 'var(--color-bg)').style('stroke-width', 1)
+    .style('fill', function (d) { return colOf(d.s); }).style('opacity', function (d) { return baseOp(d.s); }).style('stroke', 'var(--color-bg)').style('stroke-width', 1)
     .on('pointermove', function (e, d) {
       paths.style('stroke-opacity', function (s) { return s === d.s ? 1 : 0.15; });
       var same = series.filter(function (s) { return s.pts.some(function (p) { return p.season === d.p.season; }); })
         .map(function (s) { return s.pts.filter(function (p) { return p.season === d.p.season; })[0].v; }).sort(function (a, b) { return a - b; });
       tip.show(e, d.s.line + ' · ' + d.p.season, ['예선 갭 ' + F.num(d.p.v, 2) + '%' + (d.p.v > cap ? ' (그래프 밖)' : ''), '그해 예선 속도 ' + (same.indexOf(d.p.v) + 1) + '위 / ' + same.length + '팀']);
     })
-    .on('pointerleave', function () { paths.style('stroke-opacity', 0.85); tip.hide(); });
+    .on('pointerleave', function () { paths.style('stroke-opacity', baseOp); tip.hide(); });
+  F.take(el, lastS + '년 예선이 가장 빠른 세 팀만 색으로 칠했어요: ' + top3.map(function (s) { return '<b>' + s.line + '</b>'; }).join(' · ') + '. 회색 선에 마우스를 올리면 다른 팀도 볼 수 있어요.');
   if (!narrow) {  // direct labels at the latest season, nudged apart
-    var lab = series.filter(function (s) { return s.pts[s.pts.length - 1].season === lastS; })
+    var lab = series.filter(function (s) { return s.hi; })
       .map(function (s) { var p = s.pts[s.pts.length - 1]; return { s: s, p: p, y: y(Math.min(p.v, cap)) }; })
       .sort(function (a, b) { return a.y - b.y; });
     for (var i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 12) lab[i].y = lab[i - 1].y + 12;
     var over = lab.length ? lab[lab.length - 1].y - (Hh - m.b + 6) : 0;
     if (over > 0) lab.forEach(function (l) { l.y -= over; });
     svg.append('g').selectAll('text').data(lab).join('text').attr('x', x(lastS) + 8).attr('y', function (l) { return l.y; })
-      .attr('dy', '0.35em').style('font-size', '11px').style('fill', 'var(--color-fg)').text(function (l) { return l.s.line; });
+      .attr('dy', '0.35em').style('font-size', '12.5px').style('font-weight', 600).style('fill', function (l) { return l.s.colour; }).text(function (l) { return l.s.line; });
   }
 });
 
@@ -2537,5 +2549,25 @@ dash.draw('refs', function (el) {
   데이터 출처: Jolpica F1 API, OpenF1, formula1.com(2027 캘린더), 위키백과(복귀 서킷 참고 기록). 시뮬레이터 수치는 모델 추정값입니다.
   이 사이트는 팬이 만든 비공식 분석 페이지이며 Formula 1과 관련이 없습니다.
 </footer>
+<script>
+// 긴 설명은 첫 문장만 보이고 나머지는 '자세히'로 접기 + 옆으로 넘치는 표에 밀기 안내
+(function () {
+  document.querySelectorAll('p.f1-sub').forEach(function (p) {
+    if (p.textContent.length < 160 || p.querySelector('[data-draw]')) return;
+    var html = p.innerHTML, cut = html.search(/(니다|요)\.\s/);
+    if (cut < 0) return; cut = html.indexOf('.', cut) + 1;
+    p.innerHTML = html.slice(0, cut) + ' <details><summary>자세히</summary>' + html.slice(cut) + '</details>';
+  });
+  function swipe() {
+    document.querySelectorAll('.f1-scroll').forEach(function (w) {
+      var h = w.nextElementSibling;
+      if (!h || !h.classList.contains('f1-swipe')) { h = document.createElement('p'); h.className = 'f1-swipe'; h.textContent = '← 옆으로 밀어서 나머지를 보세요 →'; w.parentNode.insertBefore(h, w.nextSibling); }
+      h.classList.toggle('on', w.offsetParent !== null && w.scrollWidth > w.clientWidth + 4);
+    });
+  }
+  var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(swipe, 300); }).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(swipe, 300); });
+})();
+</script>
 </body>
 </html>
