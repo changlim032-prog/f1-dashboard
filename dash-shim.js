@@ -10,7 +10,7 @@
     'calendar27', 'circuits', 'corners', 'driver_events', 'drivers_perf',
     'h_circuits', 'h_drivers', 'h_eracatch', 'h_eracirc', 'h_eratrend',
     'h_olddrivers', 'h_oldteams', 'h_regcirc', 'h_regs', 'h_seasons',
-    'h_teams', 'h_years', 'outlines', 'overtake_points', 'refs',
+    'h_teams', 'h_years', 'outlines', 'overtake_points', 'undercuts', 'refs',
     'sim_cars', 'sim_results', 'sim_tracks', 'team_events', 'teams',
     'tyre_age', 'tyres', 'wheels'
   ];

@@ -13,6 +13,7 @@ Steps
   3. analyze.py        new races only; every other race comes from the published data
      history_analyze.py the refreshed seasons' records rows replace the published ones
      tyre_age.py       new races only
+     undercut.py       pit-stop position swaps, from the earliest new season
      sim.py            refits the latest season once it has 4 or more races; earlier seasons stay as published
   4. sanity checks, then write data/*.json and the pipeline state; the workflow commits and pushes.
 Writes changed=true|false and races=... to $GITHUB_OUTPUT when it is set.
@@ -180,6 +181,11 @@ for n in REC_SEASON:
 for n in ANALYSIS:
     save(n, ana[n])
 save("tyre_age", rows(OUT, "tyre_age"))
+# undercuts / overcuts: recompute from the earliest new season on, keep the older seasons as published
+y0 = min(p["year"] for p in new)
+run("undercut.py", OC, OUT, str(y0), env={"F1_OUTLINES": DATA})
+old_uc = [r for r in rows(DATA, "undercuts") if r["season"] < y0] if os.path.exists(os.path.join(DATA, "undercuts.json")) else []
+save("undercuts", old_uc + rows(OUT, "undercuts"))
 for n in rec:
     save(n, rec[n])
 if refit:

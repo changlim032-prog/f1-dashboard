@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css?v=20261215e">
+<link rel="stylesheet" href="theme.css?v=20261215f">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js?v=20261215e"></script>
+<script src="dash-shim.js?v=20261215f"></script>
 </head>
 <body>
 <style>
@@ -340,14 +340,14 @@
       <div class="f1-block" id="det-map-block">
         <div>
           <h2 class="f1-h2">코너 지도와 추월 지점</h2>
-          <p class="f1-sub">원 크기와 색은 코너의 추정 횡G입니다. 작은 점은 두 차의 위치 기록에서 앞뒤 순서가 실제로 바뀐 지점(추월)이고, 파란 점은 그 시즌 컨스트럭터 순위 1~4위 팀 차끼리의 추월입니다. 점에 마우스를 올리면 누가 누구를 추월했는지 보입니다. 아래 버튼으로 각각 켜고 끌 수 있습니다.</p>
+          <p class="f1-sub">원 크기와 색은 코너의 추정 횡G입니다. 작은 점은 두 차의 위치 기록에서 앞뒤 순서가 실제로 바뀐 지점(추월)이고, 파란 점은 그 시즌 컨스트럭터 순위 1~4위 팀 차끼리의 추월입니다. 초록 마름모는 트랙 위 추월이 아니라 피트 스톱 타이밍으로 앞질러 나간 경우(언더컷: 먼저 들어가서, 오버컷: 늦게 들어가서)로, 피트 출구 근처에 모아 그렸습니다. 점에 마우스를 올리면 누가 누구를 추월했는지 보입니다. 아래 버튼으로 각각 켜고 끌 수 있습니다.</p>
         </div>
         <div class="f1-toggles" role="group" aria-label="지도에 표시할 정보">
           <button type="button" class="f1-toggle" data-layer="g" aria-pressed="true"><i class="f1-toggle-dot" style="background:#d97757"></i>횡G</button>
           <button type="button" class="f1-toggle" data-layer="ov" aria-pressed="true"><i class="f1-toggle-dot" style="background:var(--color-bad)"></i>추월 지점</button>
           <span class="f1-legend f1-legend-inline" aria-hidden="true"><span><i style="background:var(--color-bad)"></i>추월</span><span><i style="background:var(--f1-top4)"></i>상위 4팀끼리 추월</span></span>
         </div>
-        <div class="f1-chart" data-draw="det-map" data-source="outlines corners overtake_points h_teams" id="det-map" style="min-height:360px"></div>
+        <div class="f1-chart" data-draw="det-map" data-source="outlines corners overtake_points undercuts h_teams" id="det-map" style="min-height:360px"></div>
       </div>
       <div class="f1-block" id="det-corner-block">
         <div>
@@ -1252,6 +1252,20 @@ dash.draw('det-map', function (el) {
     .style('fill', function (r) { return r.top4 ? 'var(--f1-top4)' : 'var(--color-bad)'; }).style('fill-opacity', function (r) { return r.top4 ? 0.9 : 0.5; })
     .on('pointermove', function (e, r) { tipOv.show(e, r.by ? r.by + ' → ' + r.on : '추월', ['T' + r.corner + ' 근처 · ' + r.lap + '랩째', r.top4 ? '상위 4팀끼리 추월' : '']); })
     .on('pointerleave', tipOv.hide);
+  // pit-stop swaps (undercut / overcut): not a pass on track, so drawn in green beside the pit straight
+  var uc = window.F1state.mapOv && dash.data('undercuts').status === 'ok' ? f1Rows('undercuts') : [];
+  var N = pts.length, span = Math.max(4, Math.round(N * 0.07));
+  var ucPos = uc.map(function (r, j) {
+    var t = uc.length > 1 ? j / (uc.length - 1) - 0.5 : 0, i = ((Math.round(t * span) % N) + N) % N;
+    var a = P(pts[(i - 1 + N) % N]), b = P(pts[(i + 1) % N]), q = P(pts[i]);
+    var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    return [q[0] - dy / L * 11, q[1] + dx / L * 11];
+  });
+  svg.append('g').selectAll('rect').data(uc).join('rect').attr('width', 9).attr('height', 9)
+    .attr('transform', function (r, j) { return 'translate(' + ucPos[j][0] + ',' + ucPos[j][1] + ') rotate(45) translate(-4.5,-4.5)'; })
+    .style('fill', 'var(--f1-pit)').style('stroke', 'var(--color-bg)').style('stroke-width', 1)
+    .on('pointermove', function (e, r) { tipOv.show(e, r.by + ' → ' + r.on, [(r.kind === 'undercut' ? '언더컷: 먼저 피트인해 앞질렀어요' : '오버컷: 늦게 피트인해 앞질렀어요'), r.lap + '랩째 피트 스톱 뒤 · 직전 간격 ' + F.num(r.gap_before, 1) + '초', '트랙 위 추월이 아니라 피트 출구 근처에 모아 그렸어요']); })
+    .on('pointerleave', tipOv.hide);
   var gm = {}; f1Rows('corners').forEach(function (r) { gm[r.corner] = r; });
   var tip = F.tip(el);
   var g = svg.append('g').selectAll('g').data(cn).join('g').attr('transform', function (q) { var p = P(rot(q[1], q[2])); return 'translate(' + p[0] + ',' + p[1] + ')'; });
@@ -1265,7 +1279,7 @@ dash.draw('det-map', function (el) {
     var t4 = dash.data('h_teams').data.filter(function (t) { return t.season === c.season; }).sort(function (a, b) { return a.pos - b.pos; }).slice(0, 4).map(function (t) { return t.team; });
     var allOv = f1Rows('overtake_points'), n4 = allOv.filter(function (r) { return r.top4; }).length;
     var nt = document.createElement('p'); nt.className = 'f1-sub';
-    nt.textContent = '상위 4팀(' + c.season + ' 최종 컨스트럭터 순위): ' + t4.join(', ') + '. 이 경기에서 위치를 찾은 추월 ' + allOv.length + '회 중 ' + n4 + '회가 이 팀들끼리였습니다.';
+    nt.textContent = '상위 4팀(' + c.season + ' 최종 컨스트럭터 순위): ' + t4.join(', ') + '. 이 경기에서 위치를 찾은 추월 ' + allOv.length + '회 중 ' + n4 + '회가 이 팀들끼리였습니다.' + (uc.length ? ' 초록 마름모는 피트 스톱으로 순서가 바뀐 경우로, 언더컷 ' + uc.filter(function (r) { return r.kind === 'undercut'; }).length + '회 · 오버컷 ' + uc.filter(function (r) { return r.kind === 'overcut'; }).length + '회입니다.' : ' 이 경기에는 피트 스톱으로 순서가 바뀐 경우(언더컷·오버컷)가 없었습니다.');
     el.appendChild(nt);
   }
   if (c.corners_auto) {

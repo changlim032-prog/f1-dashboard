@@ -116,8 +116,8 @@ body {
 .f1-toggle-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .f1-toggle[aria-pressed="false"] .f1-toggle-dot { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--color-fg-muted); }
 
-:root { --f1-top4: #5b9bd5; }
-@media (prefers-color-scheme: light) { :root { --f1-top4: #2f6fae; } }
+:root { --f1-top4: #5b9bd5; --f1-pit: #3ecf6e; }
+@media (prefers-color-scheme: light) { :root { --f1-top4: #2f6fae; --f1-pit: #1f9d4c; } }
 .f1-toggles .f1-legend-inline { display: inline-flex; gap: 12px; align-items: center; margin-left: 6px; font-size: var(--cds-font-size-caption, 12px); color: var(--color-fg-muted); }
 
 .f1-age-sum { margin-top: 8px; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
