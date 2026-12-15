@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1 데이터 랩 2014~2027</title>
 <meta name="description" content="F1 2014~2026 시즌 기록과 2027 캘린더를 비교하는 데이터 대시보드">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=20261215c">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="dash-shim.js"></script>
+<script src="dash-shim.js?v=20261215c"></script>
 </head>
 <body>
 <style>
@@ -285,6 +285,14 @@
         <div class="f1-chart" data-draw="circ-tyre" data-source="tyres circuits" id="circ-tyre" style="min-height:300px"></div>
       </div>
     </div>
+    <div class="f1-block" id="circ-tyreage-block">
+      <div>
+        <h2 class="f1-h2">타이어를 오래 쓸수록 얼마나 느려지나 (시즌 평균)</h2>
+        <p class="f1-sub">가로축은 그 타이어로 달린 랩 수, 세로축은 같은 드라이버의 그 경기 평균 랩보다 몇 초 느린지(+)·빠른지(−)이고, 서킷마다 구한 값의 중앙값입니다. 연료가 줄고 노면에 고무가 깔려 경기 내내 다 같이 빨라지는 몫은 경기마다 데이터에서 재서 뺐습니다. 곡선이 가파르게 올라갈수록 빨리 닳는 타이어입니다. 경기 초반 소프트는 차들이 몰려 막히는 일이 많아서, 새 타이어끼리의 높낮이보다 기울기가 더 믿을 만합니다. 젖은 경기와 세이프티카 랩은 뺐습니다.</p>
+      </div>
+      <div class="f1-legend" aria-hidden="true"><span><i style="background:var(--color-bad)"></i>소프트</span><span><i style="background:var(--color-warn)"></i>미디엄</span><span><i style="background:var(--color-fg-muted)"></i>하드</span></div>
+      <div class="f1-chart" data-draw="circ-tyreage" data-source="tyre_age" id="circ-tyreage" style="min-height:300px"></div>
+    </div>
     <div class="f1-block" id="circ-wheels-block">
       <div>
         <h2 class="f1-h2">바퀴 4개 중 어느 타이어가 가장 혹사당하나 (추정)</h2>
@@ -325,9 +333,14 @@
       <div class="f1-block" id="det-map-block">
         <div>
           <h2 class="f1-h2">코너 지도와 추월 지점</h2>
-          <p class="f1-sub">원 크기와 색은 코너의 추정 횡G입니다. 작은 빨간 점은 두 차의 위치 기록에서 앞뒤 순서가 실제로 바뀐 지점(추월)입니다.</p>
+          <p class="f1-sub">원 크기와 색은 코너의 추정 횡G입니다. 작은 점은 두 차의 위치 기록에서 앞뒤 순서가 실제로 바뀐 지점(추월)이고, 파란 점은 그 시즌 컨스트럭터 순위 1~4위 팀 차끼리의 추월입니다. 점에 마우스를 올리면 누가 누구를 추월했는지 보입니다. 아래 버튼으로 각각 켜고 끌 수 있습니다.</p>
         </div>
-        <div class="f1-chart" data-draw="det-map" data-source="outlines corners overtake_points" id="det-map" style="min-height:360px"></div>
+        <div class="f1-toggles" role="group" aria-label="지도에 표시할 정보">
+          <button type="button" class="f1-toggle" data-layer="g" aria-pressed="true"><i class="f1-toggle-dot" style="background:#d97757"></i>횡G</button>
+          <button type="button" class="f1-toggle" data-layer="ov" aria-pressed="true"><i class="f1-toggle-dot" style="background:var(--color-bad)"></i>추월 지점</button>
+          <span class="f1-legend f1-legend-inline" aria-hidden="true"><span><i style="background:var(--color-bad)"></i>추월</span><span><i style="background:var(--f1-top4)"></i>상위 4팀끼리 추월</span></span>
+        </div>
+        <div class="f1-chart" data-draw="det-map" data-source="outlines corners overtake_points h_teams" id="det-map" style="min-height:360px"></div>
       </div>
       <div class="f1-block" id="det-corner-block">
         <div>
@@ -344,6 +357,12 @@
           <p class="f1-sub">막대 옆 숫자는 스틴트 길이 중앙값(랩)입니다.</p>
         </div>
         <div class="f1-chart" data-draw="det-tyres" data-source="tyres" id="det-tyres" style="min-height:160px"></div>
+        <div>
+          <h2 class="f1-h2">랩 수에 따른 컴파운드별 랩타임</h2>
+          <p class="f1-sub">이 경기에서 타이어 나이(랩)마다, 같은 드라이버의 평균 랩보다 몇 초 느렸는지입니다. 경기 내내 다 같이 빨라지는 몫(연료·노면)은 뺐고, 3대 이상 달린 랩만 그렸습니다.</p>
+        </div>
+        <div class="f1-legend" aria-hidden="true"><span><i style="background:var(--color-bad)"></i>소프트</span><span><i style="background:var(--color-warn)"></i>미디엄</span><span><i style="background:var(--color-fg-muted)"></i>하드</span></div>
+        <div class="f1-chart" data-draw="det-tyreage" data-source="tyre_age" id="det-tyreage" style="min-height:240px"></div>
         <div>
           <h2 class="f1-h2">바퀴별 타이어 혹사 정도 (추정)</h2>
           <p class="f1-sub">위에서 내려다본 차입니다. 진할수록, 숫자가 25%보다 클수록 그 타이어가 한 바퀴 동안 더 많은 일을 했다는 뜻입니다. 폴 랩의 속도·주행 선으로 계산한 추정치입니다.</p>
@@ -652,6 +671,7 @@
       <p>11팀 최고 랩의 위치 점을 코너 정점 주변에서 한데 모아 원을 맞춰 회전 반경을 구하고, 정점 속도²÷반경으로 옆 방향 가속도를 계산했습니다. 위치가 초당 4번만 찍혀서 오차가 큽니다. 특히 시케인과 짧은 꺾임은 반경이 부정확할 수 있어 7G를 상한으로 잘랐고, 5.5G를 넘는 값은 표에 주의 표시를 했습니다. 순위와 경향을 보는 용도로 써 주세요.</p>
       <h3>타이어 마모</h3>
       <p>스틴트마다 아웃랩·인랩·1랩과 세이프티카 랩(전체 중앙값보다 7% 이상 느린 랩)을 빼고, 타이어 나이에 대한 랩타임 기울기를 구했습니다. 연료가 줄면 차가 가벼워져 빨라지므로 그만큼을 더했습니다(2026년 연료 <span data-draw="m-fuel">—</span>kg, 2023~2025년 100kg, 1kg당 0.03초 가정). 노면이 좋아지는 효과는 빼지 못해서 값이 0보다 작게 나오기도 합니다.</p>
+      <p>랩 수에 따른 곡선은 같은 규칙으로 고른 랩을 경기마다 하나의 식으로 맞춘 결과입니다. 랩타임 = 드라이버 몫 + 랩이 지날수록 다 같이 빨라지는 몫(연료가 줄고 노면에 고무가 깔리는 효과를 가정하지 않고 데이터에서 잼, 중앙값 랩당 약 0.05초) + 컴파운드·타이어 나이마다 하나씩의 값으로 놓고, 마지막 값을 곡선으로 그렸습니다. 이렇게 하면 차와 드라이버의 빠르기는 지워지고 컴파운드와 타이어 나이의 효과만 남습니다. 다만 앞차에 막히는 정도나 타이어를 아끼는 운전은 지우지 못합니다. 타이어 나이는 중고 타이어로 시작했으면 그 랩 수부터 셉니다. 경기 후반에는 그 랩을 달린 차가 적어 곡선이 들쭉날쭉할 수 있습니다.</p>
       <h3>추월</h3>
       <p>OpenF1 추월 기록에서 피트 스톱 전후 순위 변동, 리타이어한 차를 앞지른 경우, 1랩 순위 변동을 뺐습니다. 위치 지점은 두 차의 트랙 위 진행 거리를 겹쳐서 앞뒤가 실제로 뒤바뀐 지점을 찾고, 그 지점에서 앞으로 다가오는 코너에 붙였습니다(코너를 지난 지 50m 안에서 끝난 추월은 그 코너). 직선에서 끝난 추월은 '그 직선 끝 코너로 들어가며 한 추월'로 센다는 뜻입니다. 공식 코너 목록이 없는 세팡과 마드리드는 폴 랩의 감속·꺾임 지점으로 코너를 자동으로 찾아서 번호가 공식과 다를 수 있습니다. 위치를 찾지 못한 추월은 횟수에는 들어가고 지도와 코너별 집계에서는 빠집니다.</p>
       <h3>예선 예측</h3>
@@ -696,7 +716,7 @@
   var season = document.getElementById('f1-season');
   if (season) season.addEventListener('change', function () {
     window.F1state.season = +season.value;
-    ['perf-rank', 'car-strips', 'team-scatter', 'team-table', 'team-heat', 'circ-table', 'circ-ot', 'circ-tyre', 'circ-wheels', 'det-select', 'q-chart', 'q-table']
+    ['perf-rank', 'car-strips', 'team-scatter', 'team-table', 'team-heat', 'circ-table', 'circ-ot', 'circ-tyre', 'circ-tyreage', 'circ-wheels', 'det-select', 'q-chart', 'q-table']
       .forEach(function (n) { dash.draw(n); });
     f1Redraw();
   });
@@ -732,7 +752,7 @@
 </script>
 
 <script>
-window.F1state = { circuit: 'Silverstone', cal: 'all', season: 2026, hcirc: 'monza', unit: 'team', hyear: null,
+window.F1state = { tyreAge: null, mapG: true, mapOv: true, circuit: 'Silverstone', cal: 'all', season: 2026, hcirc: 'monza', unit: 'team', hyear: null,
   simc: 'Monza', simset: 'focus', simA: 'mp4-4', simB: null, regmode: 'year' };
 window.F1 = {
   FUEL_KG_2026: 70,
@@ -1152,7 +1172,7 @@ function f1Rows(id) {  // rows of one per-season dataset for the selected circui
   var c = f1Cur();
   return c ? dash.data(id).data.filter(function (r) { return r.circuit === c.circuit && r.season === c.season; }) : [];
 }
-function f1Redraw() { ['det-pole', 'det-poledrv', 'det-top', 'det-ft', 'det-brake', 'det-ot', 'det-map', 'det-corners', 'det-tyres', 'det-wheels', 'det-q'].forEach(function (n) { dash.draw(n); }); }
+function f1Redraw() { ['det-pole', 'det-poledrv', 'det-top', 'det-ft', 'det-brake', 'det-ot', 'det-map', 'det-corners', 'det-tyres', 'det-tyreage', 'det-wheels', 'det-q'].forEach(function (n) { dash.draw(n); }); }
 
 dash.draw('det-select', function (sel) {
   var d = dash.data('circuits');
@@ -1178,6 +1198,15 @@ dash.draw('det-ft', f1Fact('full_throttle', function (v) { return window.F1.num(
 dash.draw('det-brake', f1Fact('max_brake_g', function (v) { return window.F1.num(v, 1); }));
 dash.draw('det-ot', f1Fact('overtakes', function (v) { return v === null ? '—' : String(v); }));
 
+document.querySelectorAll('.f1-toggle[data-layer]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    window.F1state[b.getAttribute('data-layer') === 'g' ? 'mapG' : 'mapOv'] = on;
+    dash.draw('det-map');
+  });
+});
+
 dash.draw('det-map', function (el) {
   var F = window.F1;
   if (!F.ok(['outlines', 'corners', 'overtake_points', 'circuits'])) return F.wait(el, ['outlines', 'corners', 'overtake_points']);
@@ -1193,21 +1222,33 @@ dash.draw('det-map', function (el) {
   var k = Math.min((W - 2 * pad) / (ex[1] - ex[0]), (H - 2 * pad) / (ey[1] - ey[0]));
   var ox = (W - k * (ex[1] - ex[0])) / 2 - k * ex[0], oy = (H - k * (ey[1] - ey[0])) / 2 - k * ey[0];
   function P(p) { return [ox + k * p[0], oy + k * p[1]]; }
-  var svg = F.svg(el, W, H, c.name_ko + ' 서킷 지도: 코너별 횡G와 추월 지점');
+  var svg = F.svg(el, W, H, c.name_ko + ' 서킷 지도' + (window.F1state.mapG ? ': 코너별 횡G' : '') + (window.F1state.mapOv ? (window.F1state.mapG ? '와' : ':') + ' 추월 지점' : ''));
   svg.append('path').attr('d', d3.line()(pts.map(P)) + 'Z').style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 7).style('stroke-linejoin', 'round').style('stroke-opacity', 0.45);
-  var ov = f1Rows('overtake_points');
-  svg.append('g').selectAll('circle').data(ov).join('circle').attr('r', 2.6)
+  var ov = window.F1state.mapOv ? f1Rows('overtake_points') : [];
+  var showG = window.F1state.mapG;
+  ov = ov.slice().sort(function (a, b) { return (a.top4 ? 1 : 0) - (b.top4 ? 1 : 0); });  // top-4 passes drawn last, on top
+  var tipOv = F.tip(el);
+  svg.append('g').selectAll('circle').data(ov).join('circle').attr('r', function (r) { return r.top4 ? 3.4 : 2.6; })
     .attr('cx', function (r) { return P(rot(r.x, r.y))[0]; }).attr('cy', function (r) { return P(rot(r.x, r.y))[1]; })
-    .style('fill', 'var(--color-bad)').style('fill-opacity', 0.5);
+    .style('fill', function (r) { return r.top4 ? 'var(--f1-top4)' : 'var(--color-bad)'; }).style('fill-opacity', function (r) { return r.top4 ? 0.9 : 0.5; })
+    .on('pointermove', function (e, r) { tipOv.show(e, r.by ? r.by + ' → ' + r.on : '추월', ['T' + r.corner + ' 근처 · ' + r.lap + '랩째', r.top4 ? '상위 4팀끼리 추월' : '']); })
+    .on('pointerleave', tipOv.hide);
   var gm = {}; f1Rows('corners').forEach(function (r) { gm[r.corner] = r; });
   var tip = F.tip(el);
   var g = svg.append('g').selectAll('g').data(cn).join('g').attr('transform', function (q) { var p = P(rot(q[1], q[2])); return 'translate(' + p[0] + ',' + p[1] + ')'; });
-  g.append('circle').attr('r', function (q) { var r = gm[q[0]]; return r && r.glat ? 4 + r.glat * 1.6 : 4; })
-    .style('fill', function (q) { var r = gm[q[0]]; var pc = r && r.glat ? Math.min(r.glat / 6, 1) * 85 + 10 : 10; return 'color-mix(in srgb, ' + dash.colors[0] + ' ' + pc.toFixed(0) + '%, var(--color-bg))'; })
+  g.append('circle').attr('r', function (q) { var r = gm[q[0]]; return showG && r && r.glat ? 4 + r.glat * 1.6 : 4; })
+    .style('fill', function (q) { if (!showG) return 'var(--color-bg)'; var r = gm[q[0]]; var pc = r && r.glat ? Math.min(r.glat / 6, 1) * 85 + 10 : 10; return 'color-mix(in srgb, ' + dash.colors[0] + ' ' + pc.toFixed(0) + '%, var(--color-bg))'; })
     .style('stroke', 'var(--color-fg)').style('stroke-width', 0.8)
     .on('pointermove', function (e, q) { var r = gm[q[0]]; tip.show(e, 'T' + q[0], r ? ['최저속도 ' + F.num(r.vmin, 0) + ' km/h (' + r.cls + ')', '추정 횡G ' + (r.glat === null ? '—' : F.num(r.glat, 1) + ' G') + (r.radius_m ? ' · 반경 ' + r.radius_m + 'm' : ''), '추월 ' + r.overtakes + '회'] : ['계측 없음']); })
     .on('pointerleave', tip.hide);
   g.append('text').attr('class', 'f1-strong').attr('x', 9).attr('y', -7).style('font-size', '10px').style('pointer-events', 'none').text(function (q) { return q[0]; });
+  if (window.F1state.mapOv && dash.data('h_teams').status === 'ok') {
+    var t4 = dash.data('h_teams').data.filter(function (t) { return t.season === c.season; }).sort(function (a, b) { return a.pos - b.pos; }).slice(0, 4).map(function (t) { return t.team; });
+    var allOv = f1Rows('overtake_points'), n4 = allOv.filter(function (r) { return r.top4; }).length;
+    var nt = document.createElement('p'); nt.className = 'f1-sub';
+    nt.textContent = '상위 4팀(' + c.season + ' 최종 컨스트럭터 순위): ' + t4.join(', ') + '. 이 경기에서 위치를 찾은 추월 ' + allOv.length + '회 중 ' + n4 + '회가 이 팀들끼리였습니다.';
+    el.appendChild(nt);
+  }
   if (c.corners_auto) {
     var note = document.createElement('p'); note.className = 'f1-sub';
     note.textContent = '이 서킷은 공식 코너 목록이 없어 폴 랩의 감속·꺾임 지점으로 코너를 자동으로 찾았습니다. 번호가 공식 코너 번호와 다를 수 있습니다.';
@@ -1273,6 +1314,109 @@ dash.draw('det-tyres', function (el) {
     .attr('dy', '0.35em').attr('text-anchor', 'end').text(function (r) { return ko[r.compound]; });
   svg.append('g').selectAll('text.v').data(rows).join('text').attr('class', 'v').attr('x', function (r) { return Math.max(x(r.deg), x(0)) + 6; }).attr('y', function (r) { return y(r.compound) + y.bandwidth() / 2; })
     .attr('dy', '0.35em').text(function (r) { return F.signed(r.deg, 3) + '초/랩 · ' + r.stint_laps + '랩'; });
+});
+
+var F1_TYRE_AGES = [2, 7, 13, 20, 25, 30];
+function f1TyreAgeButtons(el) {
+  var box = document.createElement('div'); box.className = 'f1-toggles'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', '비교할 타이어 나이');
+  [null].concat(F1_TYRE_AGES).forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'f1-toggle';
+    b.textContent = a === null ? '곡선만' : a + '랩';
+    b.setAttribute('aria-pressed', window.F1state.tyreAge === a ? 'true' : 'false');
+    b.addEventListener('click', function () { window.F1state.tyreAge = a; dash.draw('circ-tyreage'); dash.draw('det-tyreage'); });
+    box.appendChild(b);
+  });
+  el.appendChild(box);
+}
+function f1TyreAge(el, rows, label, minN) {
+  var F = window.F1;
+  el.replaceChildren();
+  f1TyreAgeButtons(el);
+  if (!rows.length) { var p = document.createElement('div'); p.className = 'f1-fail'; p.textContent = '건조한 노면 랩 기록이 없습니다'; el.appendChild(p); return; }
+  var order = ['SOFT', 'MEDIUM', 'HARD'], ko = { SOFT: '소프트', MEDIUM: '미디엄', HARD: '하드' };
+  var colr = { SOFT: 'var(--color-bad)', MEDIUM: 'var(--color-warn)', HARD: 'var(--color-fg-muted)' };
+  var series = order.map(function (c) {
+    var v = rows.filter(function (r) { return r.compound === c && r.n >= minN; }).sort(function (a, b) { return a.age - b.age; });
+    // 3-lap rolling median so single noisy laps do not dominate the line
+    var sm = v.map(function (r, i) { var w = v.slice(Math.max(0, i - 1), i + 2).map(function (q) { return q.delta; }); return { age: r.age, delta: d3.median(w), raw: r.delta, n: r.n }; });
+    return { c: c, pts: sm };
+  }).filter(function (s) { return s.pts.length >= 3; });
+  var all = [].concat.apply([], series.map(function (s) { return s.pts; }));
+  var W = Math.max(el.clientWidth, 280), H = el.id === 'circ-tyreage' ? 300 : 240, m = { t: 12, r: 64, b: 32, l: 52 };
+  var svg = F.svg(el, W, H, label);
+  var x = d3.scaleLinear().domain([1, d3.max(all, function (p) { return p.age; })]).range([m.l, W - m.r]);
+  var ex = d3.extent(all, function (p) { return p.delta; });
+  var y = d3.scaleLinear().domain([Math.min(ex[0], -0.2), Math.max(ex[1], 0.2)]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'f1-grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)');
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(Math.min(10, W / 60)));
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('+.1f')));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('타이어 나이 (랩)');
+  svg.append('text').attr('x', m.l).attr('y', m.t - 2).text('초 (+ 느림)');
+  var line = d3.line().x(function (p) { return x(p.age); }).y(function (p) { return y(p.delta); });
+  var labels = series.map(function (s) {
+    svg.append('path').attr('d', line(s.pts)).style('fill', 'none').style('stroke', colr[s.c]).style('stroke-width', 2.5).style('stroke-linejoin', 'round');
+    var last = s.pts[s.pts.length - 1];
+    return { c: s.c, x: x(last.age) + 6, y: y(last.delta) };
+  });
+  // keep the end labels at least 14px apart so they never sit on top of each other
+  labels.sort(function (a, b) { return a.y - b.y; });
+  for (var i = 1; i < labels.length; i++) {
+    if (Math.abs(labels[i].x - labels[i - 1].x) < 60 && labels[i].y - labels[i - 1].y < 14) labels[i].y = labels[i - 1].y + 14;
+  }
+  labels.forEach(function (l) {
+    svg.append('text').attr('class', 'f1-strong').attr('x', l.x).attr('y', l.y).attr('dy', '0.35em').style('fill', colr[l.c]).text(ko[l.c]);
+  });
+  var sel = window.F1state.tyreAge;
+  if (sel !== null && sel !== undefined) {
+    var at = series.map(function (s) { return [s.c, s.pts.filter(function (p) { return p.age === sel; })[0]]; });
+    if (sel >= x.domain()[0] && sel <= x.domain()[1]) {
+      svg.append('line').attr('x1', x(sel)).attr('x2', x(sel)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--color-fg)').style('stroke-dasharray', '3 3').style('stroke-opacity', 0.6);
+    }
+    svg.append('g').selectAll('circle').data(at.filter(function (d) { return d[1]; })).join('circle').attr('cx', function (d) { return x(d[1].age); }).attr('cy', function (d) { return y(d[1].delta); })
+      .attr('r', 5).style('fill', function (d) { return colr[d[0]]; }).style('stroke', 'var(--color-bg)').style('stroke-width', 1.5);
+    var box = document.createElement('div'); box.className = 'f1-age-sum';
+    var head = document.createElement('div'); head.className = 'f1-strong'; head.textContent = '타이어 ' + sel + '랩째 비교'; box.appendChild(head);
+    var have = order.map(function (c) { var s = series.filter(function (q) { return q.c === c; })[0]; var p = s && s.pts.filter(function (q) { return q.age === sel; })[0]; return [c, p]; });
+    have.forEach(function (d) {
+      var line_ = document.createElement('div');
+      var dot = document.createElement('i'); dot.style.background = colr[d[0]]; line_.appendChild(dot);
+      line_.appendChild(document.createTextNode(ko[d[0]] + ' ' + (d[1] ? F.signed(d[1].delta, 2) + '초 (' + (minN >= 5 ? '서킷 ' + d[1].n + '곳' : d[1].n + '대') + ')' : '자료 없음')));
+      box.appendChild(line_);
+    });
+    var ok = have.filter(function (d) { return d[1]; }).sort(function (a, b) { return a[1].delta - b[1].delta; });
+    var tail = document.createElement('div'); tail.className = 'f1-sub';
+    tail.textContent = ok.length >= 2 ? '가장 빠른 ' + ko[ok[0][0]] + (ok[0][0] === 'MEDIUM' ? '이' : '가') + ' 가장 느린 ' + ko[ok[ok.length - 1][0]] + '보다 랩당 ' + F.num(ok[ok.length - 1][1].delta - ok[0][1].delta, 2) + '초 빨랐습니다.'
+      : '이 랩 수까지 달린 표본이 적어 비교할 컴파운드가 부족합니다.';
+    box.appendChild(tail);
+    el.appendChild(box);
+  }
+  var tip = F.tip(el);
+  var dots = svg.append('g');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', function (e) {
+      var a = Math.round(x.invert(d3.pointer(e)[0]));
+      var hit = series.map(function (s) { return [s.c, s.pts.filter(function (p) { return p.age === a; })[0]]; }).filter(function (d) { return d[1]; });
+      dots.selectAll('circle').data(hit).join('circle').attr('cx', function (d) { return x(d[1].age); }).attr('cy', function (d) { return y(d[1].delta); }).attr('r', 4.5)
+        .style('fill', function (d) { return colr[d[0]]; }).style('stroke', 'var(--color-bg)');
+      if (!hit.length) return tip.hide();
+      tip.show(e, '타이어 ' + a + '랩째', hit.map(function (d) { return ko[d[0]] + ' ' + F.signed(d[1].delta, 2) + '초 (' + (minN >= 5 ? '서킷 ' : '') + d[1].n + (minN >= 5 ? '곳' : '대') + ')'; }));
+    })
+    .on('pointerleave', function () { dots.selectAll('circle').remove(); tip.hide(); });
+}
+
+dash.draw('circ-tyreage', function (el) {
+  var F = window.F1;
+  if (!F.ok(['tyre_age'])) return F.wait(el, ['tyre_age']);
+  var rows = F.inSeason(dash.data('tyre_age').data).filter(function (r) { return r.circuit === '_ALL'; });
+  f1TyreAge(el, rows, window.F1state.season + ' 시즌 컴파운드별 타이어 나이에 따른 랩타임 변화', 5);
+});
+
+dash.draw('det-tyreage', function (el) {
+  var F = window.F1;
+  if (!F.ok(['tyre_age', 'circuits'])) return F.wait(el, ['tyre_age']);
+  var c = f1Cur();
+  f1TyreAge(el, f1Rows('tyre_age'), (c ? c.name_ko : '') + ' 컴파운드별 타이어 나이에 따른 랩타임 변화', 3);
 });
 
 dash.draw('det-q', function (el) {

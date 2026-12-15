@@ -12,7 +12,7 @@
     'h_olddrivers', 'h_oldteams', 'h_regcirc', 'h_regs', 'h_seasons',
     'h_teams', 'h_years', 'outlines', 'overtake_points', 'refs',
     'sim_cars', 'sim_results', 'sim_tracks', 'team_events', 'teams',
-    'tyres', 'wheels'
+    'tyre_age', 'tyres', 'wheels'
   ];
 
   var store = {};     // id -> { status, data }
@@ -76,7 +76,7 @@
 
   function loadAll() {
     var jobs = DATA_IDS.map(function (id) {
-      return fetch('data/' + id + '.json')
+      return fetch('data/' + id + '.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (j) { store[id] = { status: 'ok', data: j.rows || [] }; })
         .catch(function (e) {
